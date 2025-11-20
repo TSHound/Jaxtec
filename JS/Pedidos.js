@@ -25,17 +25,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      if (!res.ok) {
-        console.warn(`⚠️ Perfil usuario NO OK (${res.status})`);
-        return null;
-      }
+      if (!res.ok) return null;
 
       const userData = await res.json();
       const navbar = document.querySelector(".navbar-collapse");
       if (navbar && !document.querySelector(".bienvenido-usuario")) {
         const userDiv = document.createElement("div");
         userDiv.className = "ms-auto bienvenido-usuario";
-        userDiv.innerHTML = `<span class="bienvenido-texto">Bienvenido, ${userData.nombre_usuario || "usuario"}</span>`;
+userDiv.innerHTML = `<span style="color:#ffc107; font-weight:bold; font-size:0.85rem;">Bienvenido, ${userData.nombre_usuario || "usuario"}</span>`;
         navbar.appendChild(userDiv);
       }
       return userData;
@@ -46,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   // --- Cargar todos los pedidos (vista de administrador) ---
-  async function cargarPedidos(usuario) {
+  async function cargarPedidos() {
     if (!isLoggedIn) {
       mostrarMensajePedidos(
         `<tr><td colspan="5" class="text-center text-warning">Debe iniciar sesión</td></tr>`
@@ -59,14 +56,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     );
 
     try {
-      // Usar el nuevo endpoint de administrador
-      const endpoint = "http://localhost:3000/api/admin/pedidos";
-      console.log("📡 Admin solicitando todos los pedidos:", endpoint);
+      const res = await fetch("http://localhost:3000/api/admin/pedidos", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-      const res = await fetch(endpoint, { headers: { Authorization: `Bearer ${token}` } });
       if (!res.ok) {
         const text = await res.text();
-        console.error(`⚠️ Error al obtener todos los pedidos (${res.status}):`, text);
         mostrarMensajePedidos(
           `<tr><td colspan="5" class="text-center text-danger">Error ${res.status}: ${text}</td></tr>`
         );
@@ -74,36 +69,44 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
 
       const pedidos = await res.json();
-      console.log(`✅ Pedidos recibidos para admin: ${pedidos.length}`);
-      
       const tabla = document.getElementById("tablaPedidos");
       if (!pedidos || pedidos.length === 0) {
         tabla.innerHTML = `<tr><td colspan="5" class="text-center">No hay pedidos en el sistema</td></tr>`;
         return;
       }
 
-      // Formato con separación de Detalles y Acciones: Fecha, Estado, Total, Detalles, Acciones
       tabla.innerHTML = pedidos
         .map((pedido) => {
           const fecha = pedido.fecha_pedido ? new Date(pedido.fecha_pedido).toLocaleDateString() : "—";
           const estado = pedido.estado_pedido || "—";
           const total = pedido.precio_total ? `$${pedido.precio_total.toLocaleString()}` : "$0";
           const id = pedido.id_pedido || 0;
-          
-          // Crear dropdown para cambiar estado
-          const estadosDisponibles = ['Pendiente', 'Completado', 'Cancelado'];
+
+          const estadosDisponibles = ["Pendiente", "Completado", "Cancelado"];
           const opcionesEstado = estadosDisponibles
-            .filter(est => est !== estado) // Excluir el estado actual
-            .map(est => `<option value="${est}">${est}</option>`)
-            .join('');
-          
+            .filter((est) => est !== estado)
+            .map((est) => `<option value="${est}">${est}</option>`)
+            .join("");
+
           return `<tr>
             <td>${fecha}</td>
             <td><span class="badge bg-${getEstadoColor(estado)}">${estado}</span></td>
             <td>${total}</td>
-            <td><button class="btn btn-sm btn-primary" onclick="verDetallesPedido(${id})">Ver detalles</button></td>
             <td>
-              <select class="form-select form-select-sm" onchange="cambiarEstadoPedido(${id}, this.value)" style="min-width: 120px;">
+              <button 
+                class="btn btn-sm"
+                style="background-color:#ffc107; color:#000; font-weight:600; border:none; transition:all 0.3s;"
+                onmouseover="this.style.backgroundColor='#e0a800'"
+                onmouseout="this.style.backgroundColor='#ffc107'"
+                onclick="verDetallesPedido(${id})">
+                Ver detalles
+              </button>
+            </td>
+            <td>
+              <select 
+                class="form-select form-select-sm" 
+                onchange="cambiarEstadoPedido(${id}, this.value)" 
+                style="min-width: 120px;">
                 <option value="">Cambiar estado...</option>
                 ${opcionesEstado}
               </select>
@@ -119,36 +122,23 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
-  // --- Ver detalles de un pedido (versión admin sin restricciones) ---
+  // --- Ver detalles de un pedido ---
   window.verDetallesPedido = async function (idPedido) {
     try {
-      console.log(`📡 Admin solicitando detalles del pedido ${idPedido}...`);
-      
-      // Usar el nuevo endpoint de admin que no tiene restricciones de usuario
       const res = await fetch(`http://localhost:3000/api/admin/pedidos/${idPedido}/detalles`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       if (!res.ok) {
         const text = await res.text();
-        console.error(`⚠️ Error detalles pedido admin (${res.status}):`, text);
-        
-        // Intentar parsear como JSON para obtener mensaje específico
-        try {
-          const errorData = JSON.parse(text);
-          alert(`Error: ${errorData.mensaje || 'No se pudieron obtener los detalles'}`);
-        } catch (e) {
-          alert(`Error ${res.status}: No se pudieron obtener los detalles del pedido`);
-        }
+        alert(`Error al obtener detalles: ${text}`);
         return;
       }
 
       const detalles = await res.json();
-      console.log(`✅ Detalles recibidos para pedido ${idPedido}:`, detalles.length);
-      
       const tabla = document.getElementById("detallesPedidoTabla");
+
       if (!tabla) {
-        console.error("❌ No se encontró la tabla detallesPedidoTabla");
         alert("Error: No se encontró la tabla de detalles");
         return;
       }
@@ -179,10 +169,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       const modalEl = document.getElementById("detallesPedidoModal");
       if (modalEl) {
-        new bootstrap.Modal(modalEl).show();
-      } else {
-        console.error("❌ No se encontró el modal detallesPedidoModal");
-        alert("Error: No se encontró el modal de detalles");
+        const modal = new bootstrap.Modal(modalEl, { backdrop: "static" });
+        modalEl.classList.add("modal-dark"); // Asegúrate de tener CSS para .modal-dark
+        modal.show();
       }
     } catch (err) {
       console.error("❌ Error fetch detalles pedido admin:", err);
@@ -190,71 +179,42 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   };
 
-  // --- Inicializar ---
   const usuario = await mostrarNombreUsuario();
   if (isLoggedIn) await cargarPedidos(usuario);
-
-  // --- Bloquear acceso a formulario si no hay sesión ---
-  document.querySelectorAll('a[href="Formulario.html"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      if (!isLoggedIn) {
-        e.preventDefault();
-        alert("Debes iniciar sesión.");
-      }
-    });
-  });
 });
 
 // --- Función para cambiar estado de pedido ---
-window.cambiarEstadoPedido = async function(idPedido, nuevoEstado) {
-  // Validar que se haya seleccionado un estado
-  if (!nuevoEstado || nuevoEstado === '') {
-    return;
-  }
+window.cambiarEstadoPedido = async function (idPedido, nuevoEstado) {
+  if (!nuevoEstado || nuevoEstado === "") return;
 
   if (!confirm(`¿Cambiar el estado del pedido a "${nuevoEstado}"?`)) {
-    // Resetear el dropdown si el usuario cancela
-    const select = event.target;
-    select.value = '';
+    event.target.value = "";
     return;
   }
 
   const token = sessionStorage.getItem("jwt_token");
   try {
-    console.log(`✏️ Cambiando estado del pedido ${idPedido} a ${nuevoEstado}...`);
-    
     const res = await fetch(`http://localhost:3000/api/admin/pedidos/${idPedido}/estado`, {
-      method: 'PUT',
-      headers: { 
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}` 
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ estado_pedido: nuevoEstado })
+      body: JSON.stringify({ estado_pedido: nuevoEstado }),
     });
 
     if (!res.ok) {
       const text = await res.text();
-      console.error(`❌ Error al cambiar estado (${res.status}):`, text);
-      alert(`Error al cambiar estado: ${res.status}`);
-      // Resetear el dropdown en caso de error
-      const select = event.target;
-      select.value = '';
+      alert(`Error al cambiar estado: ${text}`);
+      event.target.value = "";
       return;
     }
 
-    const result = await res.json();
-    console.log('✅ Estado cambiado:', result);
     alert(`Estado cambiado a "${nuevoEstado}" exitosamente`);
-    
-    // Recargar la tabla para mostrar los cambios
     window.location.reload();
-    
   } catch (err) {
-    console.error('❌ Error al cambiar estado:', err);
-    alert('Error de conexión al cambiar estado');
-    // Resetear el dropdown en caso de error
-    if (event && event.target) {
-      event.target.value = '';
-    }
+    console.error("❌ Error al cambiar estado:", err);
+    alert("Error de conexión al cambiar estado");
+    if (event && event.target) event.target.value = "";
   }
 };

@@ -1,36 +1,104 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Admin - Proveedores - JAXTEC</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proveedores - JAXTEC</title>
 
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../CSS/Proveedores.css">
-  </head>
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../CSS/Proveedores.css">
+
+  <style>
+    /* Título */
+    .titulo-seccion {
+      font-weight: 400; /* Delgado */
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    /* Buscador */
+    #searchInput {
+      height: 36px;
+      padding: 3px 8px;
+      font-size: 0.9rem;
+      background-color: #1a1a1a;
+      border: 1px solid #6c757d;
+      color: #fff;
+    }
+
+    #searchInput::placeholder {
+      color: #bbb;
+      opacity: 1;
+    }
+
+    /* Contenedor acción */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .action-bar input {
+      flex: 1;
+    }
+
+    /* Tabla */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #1f1f1f;
+      color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table th, table td {
+      padding: 12px 15px;
+      border: none;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table th {
+      background-color: #2a2a2a;
+      font-weight: 600;
+      color: #fff;
+      border-bottom: 2px solid #ffc107;
+    }
+    table tbody tr:nth-child(even) {
+      background-color: #1a1a1a;
+    }
+    table tbody tr:hover {
+      background-color: #2a2a2a;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== -->
+    <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">
+        <!-- Logo de la empresa -->
+        <a class="navbar-brand" style="padding: 0; margin-right: 18px">
           <img
             src="../Imagenes/TrueLogo.png"
             alt="JAXTEC Logo"
-            style="height: 44px; margin-right: 6px"
+            style="
+              height: 44px;
+              width: auto;
+              display: inline-block;
+              vertical-align: middle;
+              margin-right: 6px;
+            "
           />
         </a>
+        
+        <!-- Botón hamburguesa para móvil -->
         <button
           class="navbar-toggler"
           type="button"
@@ -42,14 +110,16 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
+        
+        <!-- Menú de navegación colapsable -->
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <!-- Links principales de navegación -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size: 1rem">
-          
             <li class="nav-item">
-              <a class="nav-link" href="Stock.html">Stock</a>
+              <a class="nav-link" href="Stock.html">Inventario</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" href="Proveedores.html">Proveedores</a>
+              <a class="nav-link" href="Proveedores.html">Proveedores</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="Usuarios.html">Usuarios</a>
@@ -68,73 +138,123 @@
       </div>
     </nav>
 
-    <div class="container" role="main">
-      <h1>Gestión de Proveedores</h1>
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <div class="container main-container">
+    <h2 class="titulo-seccion">Gestión de Proveedores</h2>
 
-      <button
-        class="btn-add"
-        type="button"
-      >
-        + Agregar Proveedor
-      </button>
-
-      <table aria-label="Lista de proveedores">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Teléfono</th>
-            <th>Correo</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="proveedoresTableBody">
-          <!-- Las filas se llenan dinámicamente desde JS -->
-        </tbody>
-      </table>
+    <div class="action-bar">
+      <input type="text" id="searchInput" placeholder="Buscar proveedor" class="form-control"/>
+      <button class="btn-add" type="button" data-bs-toggle="modal" data-bs-target="#proveedorModal">+ Agregar</button>
     </div>
 
-          <!-- Las filas se llenan dinámicamente desde JS -->
-        </tbody>
-      </table>
-    </div>
+    <table aria-label="Lista de proveedores">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="proveedoresTableBody">
+        <!-- Filas dinámicas desde JS -->
+      </tbody>
+    </table>
+  </div>
 
-    <!-- Modal Agregar/Editar Proveedor -->
-    <div class="modal fade" id="proveedorModal" tabindex="-1" aria-labelledby="proveedorModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content bg-dark text-white">
-          <div class="modal-header border-0">
-            <h5 class="modal-title" id="proveedorModalLabel">Agregar Proveedor</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <form id="proveedorForm">
-              <input type="hidden" id="proveedorId" />
-              <div class="mb-3">
-                <label class="form-label">Nombre</label>
-                <input type="text" class="form-control bg-dark text-white border-secondary" id="nombreProveedor" required />
-              </div>
-              <div class="mb-3">
-                <label class="form-label">Teléfono</label>
-                <input type="text" class="form-control bg-dark text-white border-secondary" id="teléfonoProveedor" required />
-              </div>
-              <div class="mb-3">
-                <label class="form-label">Correo</label>
-                <input type="email" class="form-control bg-dark text-white border-secondary" id="correoProveedor" required />
-              </div>
-            </form>
-          </div>
-          <div class="modal-footer border-0">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="button" class="btn btn-warning" id="guardarProveedorBtn">Guardar</button>
-          </div>
+  <!-- ===== MODAL PROVEEDOR ===== -->
+  <div class="modal fade" id="proveedorModal" tabindex="-1" aria-labelledby="proveedorModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="proveedorModalLabel">Agregar Proveedor</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="proveedorForm">
+            <input type="hidden" id="proveedorId" />
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control bg-dark text-white border-secondary" id="nombreProveedor" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Teléfono</label>
+              <input type="text" class="form-control bg-dark text-white border-secondary" id="teléfonoProveedor" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Correo</label>
+              <input type="email" class="form-control bg-dark text-white border-secondary" id="correoProveedor" required />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-warning btn-sm" id="guardarProveedorBtn">Guardar</button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Bootstrap JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-    <script src="../JS/Proveedores.js"></script>
-  </body>
+  <!-- ===== FOOTER - INFORMACIÓN INSTITUCIONAL Y COPYRIGHT ===== -->
+    <footer class="footer">
+      <!-- Información de contacto y empresa -->
+      <div class="container px-3">
+        <div class="row g-4">
+          <!-- Sobre JAXTEC -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Sobre JAXTEC</h5>
+            <p class="text-white-50">
+              Fabricamos autos eléctricos con visión sustentable, tecnología
+              inteligente y compromiso con el medio ambiente.
+            </p>
+          </div>
+          <!-- Contacto -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Contáctanos</h5>
+            <p class="text-white-50 mb-1">info@jaxtec.com</p>
+            <p class="text-white-50">+52 55 1234 5678</p>
+          </div>
+          <!-- Ubicación -->
+          <div class="col-lg-4 col-md-12 col-12 mb-3">
+            <h5 class="text-warning mb-3">Ubicación</h5>
+            <p class="text-white-50 mb-1">Av. Innovación 456</p>
+            <p class="text-white-50">Ciudad Tecnológica, México</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria completa -->
+      <hr class="border-secondary" />
+      
+      <!-- Copyright -->
+      <div class="container px-3">
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="mb-0 text-white-50 small">
+              &copy; 2025 JAXTEC. Todos los derechos reservados. | Innovación en
+              movilidad eléctrica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/Proveedores.js"></script>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', () => {
+      const filter = searchInput.value.toLowerCase();
+      const rows = document.querySelectorAll('#proveedoresTableBody tr');
+      rows.forEach(row => {
+        const nameCell = row.querySelector('td:nth-child(2)');
+        if (nameCell) {
+          row.style.display = nameCell.textContent.toLowerCase().includes(filter) ? '' : 'none';
+        }
+      });
+    });
+  </script>
+</body>
 </html>

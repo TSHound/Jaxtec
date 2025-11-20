@@ -3,63 +3,252 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Admin - Usuarios - JAXTEC</title>
+<title>Usuarios - JAXTEC</title>
+
+<!-- Bootstrap CSS -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<!-- Custom CSS -->
 <link rel="stylesheet" href="../CSS/Usuarios.css" />
+
 <style>
-/* Tu CSS existente aquí (el que me pasaste) */
-body {
+/* ===== ESTRUCTURA GENERAL ===== */
+html, body {
+  height: 100%;
+  margin: 0;
   font-family: "Montserrat", sans-serif;
   background-color: #000;
   color: #fff;
-  margin: 0;
-  padding: 0;
 }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .container {
-  max-width: 1100px;
-  margin: 40px auto;
-  background: #121212;
-  border-radius: 12px;
-  padding: 30px 40px;
-  box-shadow: 0 3px 8px rgb(255 193 7 / 0.3);
-  overflow-x: auto;
+  flex: 1;
 }
-/* ... resto de tu CSS ... */
-.sticky-column {
-  position: sticky;
-  right: 0;
-  background: #121212;
-  z-index: 5;
-  text-align: center;
+
+/* ===== TÍTULO ===== */
+.titulo-sin-contorno {
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: #fff;
+  margin: 10px 0 20px 0;
+  text-align: left;
 }
-th.sticky-header {
-  position: sticky;
-  top: 0;
-  background: #222;
-  z-index: 10;
+
+/* ===== BARRA DE BÚSQUEDA ===== */
+.action-bar {
+  display: block;
+  margin-bottom: 16px;
 }
+#searchInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+  background-color: #1a1a1a;
+  border: 1px solid #6c757d;
+  color: #fff;
+  border-radius: 5px;
+}
+#searchInput::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+/* ===== TABLA ===== */
 .table-wrapper {
   overflow-x: auto;
   max-height: calc(100vh - 200px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #121212;
+  color: #fff;
+}
+
+thead {
+  background-color: #111;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+thead th {
+  padding: 12px;
+  border-bottom: 2px solid #ffc107;
+  text-align: left;
+  color: #fff;
+  font-weight: 600;
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #333;
+  color: #fff;
+}
+
+tbody tr:nth-child(odd) { background-color: #1a1a1a; }
+tbody tr:nth-child(even) { background-color: #161616; }
+tbody tr:hover { background-color: #222; }
+
+/* ===== COLUMNA DE ACCIONES STICKY ===== */
+.sticky-column {
+  position: sticky;
+  right: 0;
+  background: #1a1a1a;
+  z-index: 5;
+  text-align: center;
+}
+
+/* ===== BOTONES ===== */
+.btn-modificar { 
+  background-color: #ffc107; 
+  color: #000; 
+  font-weight: 600; 
+  border-radius: 6px; 
+  padding: 4px 10px; 
+  border: none; 
+  cursor: pointer; 
+  margin-right: 5px;
+}
+.btn-modificar:hover { background-color: #d99a00; }
+
+.btn-eliminar { 
+  background-color: #dc3545; 
+  color: #fff; 
+  font-weight: 600; 
+  border-radius: 6px; 
+  padding: 4px 10px; 
+  border: none; 
+  cursor: pointer; 
+}
+.btn-eliminar:hover { background-color: #b02a37; }
+
+/* ===== MODALES ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+.modal-input {
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  border: 1px solid #6c757d;
+  background: #1a1a1a;
+  color: #fff;
+}
+.modal-btn {
+  background-color: #ffc107;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.modal-btn:hover { background-color: #e6b800; }
+.modal-btn.eliminar { background-color: #dc3545; color: #fff; }
+.modal-btn.eliminar:hover { background-color: #b02a37; }
+.modal-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 0 10px 0;
+  margin-top: auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr { display: block; }
+  thead tr { position: absolute; top: -9999px; left: -9999px; }
+  tbody tr {
+    margin-bottom: 1rem;
+    background-color: #222;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  tbody td {
+    border: none;
+    padding: 10px 10px 10px 40%;
+    position: relative;
+  }
+  tbody td::before {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 35%;
+    padding-right: 10px;
+    white-space: nowrap;
+    font-weight: 600;
+    color: #ffc107;
+  }
+  tbody td:nth-of-type(1)::before { content: "ID Usuario"; }
+  tbody td:nth-of-type(2)::before { content: "Nombre"; }
+  tbody td:nth-of-type(3)::before { content: "Contraseña"; }
+  tbody td:nth-of-type(4)::before { content: "Teléfono"; }
+  tbody td:nth-of-type(5)::before { content: "Dirección"; }
+  tbody td:nth-of-type(6)::before { content: "Correo"; }
+  tbody td:nth-of-type(7)::before { content: "Rol"; }
+  tbody td:nth-of-type(8)::before { content: "Acciones"; }
 }
 </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">
-      <img src="../Imagenes/TrueLogo.png" alt="JAXTEC Logo" style="height: 44px; margin-right: 6px" />
+    <a class="navbar-brand" style="padding: 0; margin-right: 18px">
+      <img src="../Imagenes/TrueLogo.png" alt="JAXTEC Logo"
+        style="height: 44px; width: auto; display: inline-block; vertical-align: middle; margin-right: 6px;" />
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+      aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size: 1rem">
-        <li class="nav-item"><a class="nav-link" href="Stock.html">Stock</a></li>
+        <li class="nav-item"><a class="nav-link" href="Stock.html">Inventario</a></li>
         <li class="nav-item"><a class="nav-link" href="Proveedores.html">Proveedores</a></li>
-        <li class="nav-item"><a class="nav-link active" href="Usuarios.html">Usuarios</a></li>
+        <li class="nav-item"><a class="nav-link" href="Usuarios.html">Usuarios</a></li>
         <li class="nav-item"><a class="nav-link" href="Pedidos.html">Pedidos</a></li>
         <li class="nav-item"><a class="nav-link" href="Cotizaciones.html">Cotizaciones</a></li>
         <li class="nav-item"><a class="nav-link" href="LogIn.html">Log In</a></li>
@@ -68,60 +257,36 @@ th.sticky-header {
   </div>
 </nav>
 
-<!-- Contenedor principal -->
-<div class="container mt-4" role="main">
-  <h1>Gestión de Usuarios</h1>
+<!-- ===== CONTENIDO PRINCIPAL ===== -->
+<div class="container mt-2" role="main">
+  <h2 class="titulo-sin-contorno">Gestión de Usuarios</h2>
+
+  <div class="action-bar">
+    <input type="text" id="searchInput" placeholder="Buscar usuario..." onkeyup="buscarUsuarios()" />
+  </div>
 
   <div class="table-wrapper">
-    <table class="table table-striped table-hover align-middle">
-      <thead class="table-dark">
+    <table class="table table-hover align-middle" id="usuariosTable">
+      <thead>
         <tr>
-          <th class="">ID Usuario</th>
-          <th class="">Nombre</th>
-          <th class="">Contraseña</th>
-          <th class="">Teléfono</th>
-          <th class="">Dirección</th>
-          <th class="">Correo</th>
-          <th class="">Rol</th>
-          <th class="col-fija">Acciones</th>
+          <th>ID Usuario</th>
+          <th>Nombre</th>
+          <th>Contraseña</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th class="sticky-column">Acciones</th>
         </tr>
       </thead>
       <tbody id="usuariosTableBody">
-        <tr>
-          <td>1</td>
-          <td>Admin</td>
-          <td class="password-cell" data-password="$2a$10$ZkP9qvK72M1PABJ7KksONu7dk1BYjkC5W0Z5W2lB1E9tVqO1nYpE2">$2a$10$Zk...</td>
-          <td>5551234567</td>
-          <td>Av. Principal #123</td>
-          <td>admin@jaxtec.com</td>
-          <td>Administrador</td>
-          <td class="col-fija">
-            <button class="btn-modificar btn btn-warning btn-sm me-1" data-id="1">Modificar</button>
-            <button class="btn-eliminar btn btn-danger btn-sm" data-id="1">Eliminar</button>
-          </td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>Juan</td>
-          <td class="password-cell" data-password="$2a$10$abcd1234...">$2a$10$abcd...</td>
-          <td>5559876543</td>
-          <td>Calle Secundaria #456</td>
-          <td>juan@jaxtec.com</td>
-          <td>Usuario</td>
-          <td class="sticky-column">
-            <button class="btn-modificar btn btn-warning btn-sm me-1" data-id="2">Modificar</button>
-            <button class="btn-eliminar btn btn-danger btn-sm" data-id="2">Eliminar</button>
-          </td>
-        </tr>
+        <tr><td colspan="8" class="text-center">Cargando usuarios...</td></tr>
       </tbody>
     </table>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../JS/Usuarios.js"></script>
-
-<!-- Modales -->
+<!-- ===== MODALES ===== -->
 <div id="passwordModal" class="modal-overlay">
   <div class="modal-content">
     <span class="modal-close">&times;</span>
@@ -134,7 +299,6 @@ th.sticky-header {
   <div class="modal-content">
     <span class="modal-close">&times;</span>
     <h3>Modificar Usuario</h3>
-    <p>ID del usuario: <strong id="modificarId"></strong></p>
     <form id="modificarForm">
       <input type="text" placeholder="Nuevo nombre" class="modal-input" />
       <input type="email" placeholder="Nuevo correo" class="modal-input" />
@@ -151,10 +315,107 @@ th.sticky-header {
     <p>¿Seguro que deseas eliminar al usuario con ID <strong id="eliminarId"></strong>?</p>
     <div class="modal-buttons">
       <button id="confirmarEliminar" class="modal-btn eliminar">Sí, eliminar</button>
-      <button class="modal-btn cancelar modal-close">Cancelar</button>
+      <button class="modal-btn cancelar modal-close cancelar-pequeno">Cancelar</button>
     </div>
   </div>
 </div>
 
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container px-3">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <h5 class="text-warning mb-3">Sobre JAXTEC</h5>
+        <p class="text-white-50">
+          Fabricamos autos eléctricos con visión sustentable, tecnología
+          inteligente y compromiso con el medio ambiente.
+        </p>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <h5 class="text-warning mb-3">Contáctanos</h5>
+        <p class="text-white-50 mb-1">info@jaxtec.com</p>
+        <p class="text-white-50">+52 55 1234 5678</p>
+      </div>
+      <div class="col-lg-4 col-md-12 col-12 mb-3">
+        <h5 class="text-warning mb-3">Ubicación</h5>
+        <p class="text-white-50 mb-1">Av. Innovación 456</p>
+        <p class="text-white-50">Ciudad Tecnológica, México</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="border-secondary" />
+
+  <div class="container px-3">
+    <div class="row">
+      <div class="col-12 text-center">
+        <p class="mb-0 text-white-50 small">
+          &copy; 2025 JAXTEC. Todos los derechos reservados. | Innovación en
+          movilidad eléctrica.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/Usuarios.js"></script>
+
+<script>
+function buscarUsuarios() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const trs = document.getElementById("usuariosTable").getElementsByTagName("tr");
+  for (let i = 1; i < trs.length; i++) { 
+    const tds = trs[i].getElementsByTagName("td");
+    let visible = false;
+    for (let j = 0; j < tds.length; j++) {
+      if (tds[j].textContent.toLowerCase().includes(input)) {
+        visible = true;
+        break;
+      }
+    }
+    trs[i].style.display = visible ? "" : "none";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const passwordModal = document.getElementById("passwordModal");
+  const modificarModal = document.getElementById("modificarModal");
+  const eliminarModal = document.getElementById("eliminarModal");
+
+  document.querySelectorAll(".modal-close").forEach(btn => {
+    btn.addEventListener("click", () => {
+      passwordModal.classList.remove("active");
+      modificarModal.classList.remove("active");
+      eliminarModal.classList.remove("active");
+    });
+  });
+
+  window.mostrarPassword = function(pass) {
+    document.getElementById("passwordModalText").textContent = pass;
+    passwordModal.classList.add("active");
+  }
+
+  window.modificarUsuario = function(id) {
+    modificarModal.classList.add("active");
+    const form = document.getElementById("modificarForm");
+    form.onsubmit = function(e) {
+      e.preventDefault();
+      alert("Usuario " + id + " modificado (simulado)");
+      modificarModal.classList.remove("active");
+    }
+  }
+
+  window.eliminarUsuario = function(id) {
+    eliminarModal.classList.add("active");
+    document.getElementById("eliminarId").textContent = id;
+    document.getElementById("confirmarEliminar").onclick = function() {
+      alert("Usuario " + id + " eliminado (simulado)");
+      eliminarModal.classList.remove("active");
+    }
+  }
+});
+</script>
 </body>
 </html>

@@ -1,28 +1,96 @@
+/*
+================================================================================
+STOCK.CSS - HOJA DE ESTILOS PARA EL PANEL ADMINISTRATIVO DE INVENTARIO JAXTEC
+================================================================================
+
+DESCRIPCIÓN:
+Este archivo contiene los estilos específicos para la página Stock.html, que permite
+la gestión administrativa del inventario de productos con funcionalidades CRUD
+(Crear, Leer, Actualizar, Eliminar) mediante una interfaz moderna y responsive.
+
+SECCIONES DEL ARCHIVO:
+1. CONFIGURACIÓN BASE Y TIPOGRAFÍA
+2. NAVBAR - BARRA DE NAVEGACIÓN ADMINISTRATIVA
+3. CONTENEDOR PRINCIPAL - LAYOUT DEL INVENTARIO
+4. BOTONES Y CONTROLES - ELEMENTOS INTERACTIVOS
+5. TABLA DE DATOS - DISPLAY DE INVENTARIO
+6. MODALES - VENTANAS EMERGENTES PARA CRUD
+
+FUNCIONALIDADES:
+- Panel administrativo para gestión de inventario
+- Tabla responsive con filtros y búsqueda
+- Modales para edición y creación de productos
+- Sistema de estados visuales (stock disponible/agotado)
+- Interfaz optimizada para operaciones CRUD
+
+DEPENDENCIAS:
+- Bootstrap 5.3.2 (framework CSS base)
+- Google Fonts Montserrat (tipografía principal)
+- Stock.js (funcionalidad CRUD y API calls)
+
+COMPATIBILIDAD:
+- Navegadores modernos (Chrome, Firefox, Safari, Edge)
+- Resoluciones desde 768px hasta 1920px+
+- Optimizado para uso administrativo en desktop
+
+ÚLTIMA ACTUALIZACIÓN: Octubre 2025
+================================================================================
+*/
+
+/* ===== 1. CONFIGURACIÓN BASE Y TIPOGRAFÍA ===== */
+
+/* Configuración global del body para tema oscuro */
 body {
-  background-color: #1c1c1c;
-  color: #fff;
   font-family: "Montserrat", sans-serif;
+  background-color: #18191a !important;
+  margin: 0;
+  padding-top: 70px; /* Espacio para navbar fija */
+  font-size: 1rem;
+  color: #fff;
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* Estilos para el mensaje de bienvenida del usuario logueado */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
-.inventory-container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
+.navbar {
+  background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
-.inventory-header h2 {
-  color: #f5b400;
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
 }
+
+.navbar .nav-link {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* ===== 4. BOTONES Y CONTROLES - ELEMENTOS INTERACTIVOS ===== */
+
+/* Botón principal para agregar nuevos productos */
 .btn-add {
   background-color: #f5b400;
   border: none;
@@ -30,43 +98,59 @@ body {
   font-weight: bold;
   cursor: pointer;
   border-radius: 4px;
-  color: black;
+  color: black; /* Contraste con fondo dorado */
 }
+
 .btn-add:hover {
-  background-color: #d99a00;
+  background-color: #d99a00; /* Efecto hover más oscuro */
 }
+
+/* Controles de filtrado y búsqueda */
 .filter-bar input,
 .filter-bar select {
   padding: 8px;
-  border: 1px solid #f5b400;
+  border: 1px solid #f5b400; /* Borde dorado corporativo */
   border-radius: 4px;
-  background-color: #2a2a2a;
-  color: white;
+  background-color: #2a2a2a; /* Fondo oscuro */
+  color: white; /* Texto blanco para contraste */
 }
+
+/* ===== 5. TABLA DE DATOS - DISPLAY DE INVENTARIO ===== */
+
+/* Configuración principal de la tabla de inventario */
 table {
   width: 100%;
   border-collapse: collapse;
   background-color: #2a2a2a;
-  border: 1px solid #f5b400;
 }
+
+/* Celdas de encabezado y contenido */
 table th,
 table td {
-  border: 1px solid #f5b400;
   padding: 10px;
   text-align: center;
+  border: none; /* Diseño limpio sin bordes internos */
 }
+
+/* Encabezados de la tabla con estilo corporativo */
 table th {
   background-color: #000;
-  color: #f5b400;
+  color: #f5b400; /* Color dorado para títulos */
+  border-bottom: 2px solid #f5b400; /* Línea de separación dorada */
 }
+
+/* Estados visuales del inventario */
 .status-in {
-  color: #0f0;
+  color: #0f0; /* Verde para productos disponibles */
   font-weight: bold;
 }
+
 .status-out {
-  color: #f00;
+  color: #f00; /* Rojo para productos agotados */
   font-weight: bold;
 }
+
+/* Botón de edición en cada fila */
 .edit-btn {
   background-color: #f5b400;
   color: #000;
@@ -75,39 +159,112 @@ table th {
   border-radius: 4px;
   cursor: pointer;
 }
+
 .edit-btn:hover {
-  background-color: #d99a00;
+  background-color: #d99a00; /* Efecto hover */
 }
+
+/* Botón de eliminación en cada fila */
 .delete-btn {
-  background-color: #c62828;
+  background-color: #c62828; /* Rojo para acción destructiva */
   color: white;
   border: none;
   padding: 6px 10px;
   border-radius: 4px;
   cursor: pointer;
 }
+
 .delete-btn:hover {
-  background-color: #a01414;
+  background-color: #a01414; /* Rojo más oscuro en hover */
 }
+
+/* ===== 6. MODALES - VENTANAS EMERGENTES PARA CRUD ===== */
+
+/* Contenido principal de los modales con tema oscuro */
 .modal-content {
   background-color: #2a2a2a;
   color: white;
-  border: 1px solid #f5b400;
+  border: none; /* Diseño limpio sin bordes */
 }
+
+/* Encabezado del modal con línea dorada */
 .modal-header {
-  border-bottom: 1px solid #f5b400;
+  border-bottom: 1px solid #f5b400; /* Separación visual dorada */
 }
+
+/* Pie del modal con línea dorada */
 .modal-footer {
-  border-top: 1px solid #f5b400;
+  border-top: 1px solid #f5b400; /* Separación visual dorada */
 }
+
+/* Controles de formulario dentro de modales */
 .form-control,
 .form-select {
-  background-color: #1c1c1c;
-  border: 1px solid #f5b400;
-  color: white;
+  background-color: #1c1c1c; /* Fondo oscuro */
+  border: 1px solid #f5b400; /* Borde dorado */
+  color: white; /* Texto blanco */
 }
+
+/* Estilos para placeholder en campo de búsqueda */
+#productSearch::placeholder {
+  color: #cccccc; /* Color visible en fondo oscuro */
+  opacity: 1;
+}
+
+#productSearch:-ms-input-placeholder {
+  color: #cccccc; /* Compatibilidad con Internet Explorer */
+}
+
+#productSearch::-ms-input-placeholder {
+  color: #cccccc; /* Compatibilidad con Edge legacy */
+}
+
+/* Estado focus en controles de formulario */
 .form-control:focus,
 .form-select:focus {
-  border-color: #ffc107;
-  box-shadow: none;
+  border-color: #ffc107; /* Borde dorado más claro en focus */
+  box-shadow: none; /* Eliminar sombra por defecto de Bootstrap */
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }

@@ -1,135 +1,132 @@
+/* Fondo general de la página */
 body {
   font-family: "Montserrat", sans-serif;
-  background-color: #000;
-  color: #fff;
+  background-color: #18191a !important;
   margin: 0;
-  padding: 0;
-}
-
-/* Navbar */
-.navbar {
-  background-color: #000;
-}
-.navbar .navbar-brand img {
-  height: 44px;
-  width: auto;
-}
-.navbar .nav-link {
+  padding-top: 70px; /* Espacio para navbar fija */
+  font-size: 1rem;
   color: #fff;
+}
+
+/* Estilos para el mensaje de bienvenida del usuario logueado */
+.bienvenido-usuario {
+  margin-right: 15px;
+  padding: 4px 6px;
+}
+
+.bienvenido-texto {
   font-weight: 600;
-}
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
-/* Contenedor principal */
-.container {
-  max-width: 1100px;
-  margin: 40px auto;
-  background: #121212;
-  border-radius: 12px;
-  padding: 30px 40px;
-  box-shadow: 0 3px 8px rgb(255 193 7 / 0.3);
-  overflow-x: hidden; /* evita scroll horizontal */
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
+.navbar {
+  background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
 
-/* Encabezado */
-h1 {
-  font-weight: 700;
-  font-size: 2.4rem;
-  margin-bottom: 25px;
-  color: #ffc107;
-  text-align: center;
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
 }
 
-/* Botón agregar */
-.btn.btn-primary {
-  background-color: #ffc107;
-  color: #000;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  margin-bottom: 20px;
-  transition: all 0.3s ease;
-}
-.btn.btn-primary:hover {
-  background-color: #d99a00;
+.navbar .nav-link {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
-/* Tabla */
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* Contenedor de tabla */
 .table-wrapper {
   overflow-x: auto;
   max-height: calc(100vh - 200px);
+  background-color: #1c1c1c; /* fondo igual que body */
+  border-radius: 8px;
+  padding: 8px;
 }
 
-.table {
+.modal-btn.cancelar-pequeno {
+  padding: 10px 10px; /* Más compacto */
+  font-size: 0.85rem; /* Tamaño estándar */
+}
+
+
+/* Forzar estilo sobre Bootstrap */
+#usuariosTable,
+#usuariosTable th,
+#usuariosTable td,
+#usuariosTable tbody tr {
+  background-color: inherit !important;
+  color: #eee !important;
+}
+
+/* Tabla */
+#usuariosTable {
   width: 100%;
   border-collapse: collapse;
-  color: #eee;
-  background-color: #181818;
+  background-color: #1c1c1c !important;
 }
 
-.table thead {
-  background-color: #222;
+/* Encabezado */
+#usuariosTable thead {
+  background-color: #222 !important;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.table thead th {
+#usuariosTable thead th {
   padding: 14px;
   border-bottom: 2px solid #ffc107;
   text-align: left;
   white-space: nowrap;
+  color: #fff !important;
+  font-weight: 600;
 }
 
-.table tbody td {
+/* Filas intercaladas */
+#usuariosTable tbody tr:nth-child(odd) {
+  background-color: #1a1a1a !important;
+}
+#usuariosTable tbody tr:nth-child(even) {
+  background-color: #161616 !important;
+}
+
+/* Hover */
+#usuariosTable tbody tr:hover {
+  background-color: #2a2a2a !important;
+}
+
+/* Celdas */
+#usuariosTable tbody td {
   padding: 12px;
   border-bottom: 1px solid #333;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #eee !important;
 }
 
-.table tbody tr:hover {
-  background-color: #2a2a2a;
+/* Sticky columna de acciones */
+.sticky-column {
+  position: sticky;
+  right: 0;
+  background-color: #1c1c1c !important;
+  z-index: 5;
+  text-align: center;
 }
 
-/* Filas alternas */
-.table-striped > tbody > tr:nth-of-type(odd) {
-  background-color: #1a1a1a;
-}
-
-/* Columna de contraseña */
-.password-cell {
-  max-width: 180px;
-  cursor: pointer;
-  color: #ffc107;
-  font-weight: 600;
-  position: relative;
-}
-
-.password-tooltip {
-  display: none;
-  position: absolute;
-  bottom: 120%;
-  left: 0;
-  background-color: #222;
-  color: #fff;
-  text-align: left;
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 0.85rem;
-  max-width: 400px;
-  word-break: break-all;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.6);
-  z-index: 10;
-}
-
-.password-cell:hover .password-tooltip,
-.password-tooltip.visible {
-  display: block;
-}
-
-/* Botones de acción */
+/* Botones */
 .btn-modificar,
 .btn-eliminar {
   border: none;
@@ -141,138 +138,104 @@ h1 {
 }
 
 .btn-modificar {
-  background-color: #007bff;
-  color: #fff;
+  background-color: #ffc107;
+  color: #000;
   margin-right: 5px;
 }
-.btn-modificar:hover {
-  background-color: #0056b3;
-}
+.btn-modificar:hover { background-color: #d99a00; }
 
 .btn-eliminar {
   background-color: #dc3545;
   color: #fff;
   margin-left: 5px;
 }
-.btn-eliminar:hover {
-  background-color: #b02a37;
-}
+.btn-eliminar:hover { background-color: #b02a37; }
 
-/* Sticky solo para última columna */
-.col-fija {
-  position: sticky;
-  right: 0;
-  background-color: #121212;
-  z-index: 5;
-  text-align: center;
-}
-
-/* Sticky header */
-th.sticky-header {
-  position: sticky;
-  top: 0;
-  background-color: #222;
-  z-index: 10;
-}
-
-/* Modal */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.85);
-  justify-content: center;
-  align-items: center;
-}
-.modal-overlay.show {
-  display: flex;
-}
-
-.modal-content {
-  background: #1e1e1e;
-  color: #fff;
-  border-radius: 10px;
-  padding: 25px 35px;
-  max-width: 500px;
-  width: 90%;
-  box-shadow: 0 4px 15px rgba(255,193,7,0.3);
-  text-align: center;
-  position: relative;
-  border: 2px solid #ffc107;
-}
-
-.modal-content h3 {
-  color: #ffc107;
-  margin-bottom: 15px;
-}
-
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  font-size: 22px;
-  cursor: pointer;
-  color: #ffc107;
-  transition: transform 0.2s;
-}
-.modal-close:hover {
-  transform: scale(1.2);
-  color: #ffdb4d;
-}
-
-/* Inputs y botones del modal */
-.modal-input {
-  width: 100%;
-  margin: 8px 0;
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #333;
-  background-color: #111;
-  color: #fff;
-}
-
-.modal-btn {
-  background-color: #ffc107;
-  color: #000;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background-color 0.2s ease;
-}
-.modal-btn:hover {
-  background-color: #d99a00;
-}
-
-.modal-btn.eliminar {
-  background-color: #dc3545;
-  color: #fff;
-}
-.modal-btn.eliminar:hover {
-  background-color: #b02a37;
-}
-
-.modal-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-/* Responsivo */
+/* Responsive */
 @media (max-width: 768px) {
-  .container {
-    padding: 15px;
+  #usuariosTable,
+  #usuariosTable thead,
+  #usuariosTable tbody,
+  #usuariosTable th,
+  #usuariosTable td,
+  #usuariosTable tr {
+    display: block !important;
   }
-  h1 {
-    font-size: 1.8rem;
+  #usuariosTable thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
   }
-  .table {
-    table-layout: auto;
+  #usuariosTable tbody tr {
+    margin-bottom: 1rem;
+    background-color: #222 !important;
+    border-radius: 8px;
+    padding: 10px;
   }
+  #usuariosTable tbody td {
+    border: none;
+    padding: 10px 10px 10px 40%;
+    position: relative;
+  }
+  #usuariosTable tbody td::before {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 35%;
+    padding-right: 10px;
+    white-space: nowrap;
+    font-weight: 600;
+    color: #ffc107;
+  }
+  #usuariosTable tbody td:nth-of-type(1)::before { content: "ID Usuario"; }
+  #usuariosTable tbody td:nth-of-type(2)::before { content: "Nombre"; }
+  #usuariosTable tbody td:nth-of-type(3)::before { content: "Contraseña"; }
+  #usuariosTable tbody td:nth-of-type(4)::before { content: "Teléfono"; }
+  #usuariosTable tbody td:nth-of-type(5)::before { content: "Dirección"; }
+  #usuariosTable tbody td:nth-of-type(6)::before { content: "Correo"; }
+  #usuariosTable tbody td:nth-of-type(7)::before { content: "Rol"; }
+  #usuariosTable tbody td:nth-of-type(8)::before { content: "Acciones"; }
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }

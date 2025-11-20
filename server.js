@@ -144,6 +144,43 @@ app.post(
   }
 );
 
+// ===== Ruta: Logout - Cerrar sesión y eliminar de BD =====
+app.post("/api/logout", verificarToken, async (req, res) => {
+  try {
+    // Obtener el token del header de autorización
+    const authHeader = req.headers.authorization;
+    const token = authHeader.split(' ')[1];
+    
+    console.log("🔍 Intentando cerrar sesión para token:", token.substring(0, 20) + "...");
+
+    // Eliminar la sesión de la base de datos
+    const deleteSesion = "DELETE FROM sesiónusuario WHERE token_sesión = ?";
+    
+    db.query(deleteSesion, [token], (error, result) => {
+      if (error) {
+        console.error("❌ Error al eliminar sesión:", error);
+        return res.status(500).json({ ok: false, mensaje: "Error interno del servidor" });
+      }
+
+      console.log("📊 Resultado de eliminación:", result);
+
+      // Verificar si se eliminó alguna sesión
+      if (result.affectedRows === 0) {
+        // La sesión ya no existía o token inválido
+        console.log("⚠️ Sesión no encontrada o ya expirada para el token");
+        return res.status(200).json({ ok: true, mensaje: "Sesión cerrada correctamente" });
+      }
+
+      console.log(`✅ Sesión eliminada correctamente de la base de datos (${result.affectedRows} registro(s))`);
+      res.status(200).json({ ok: true, mensaje: "Sesión cerrada correctamente" });
+    });
+
+  } catch (error) {
+    console.error("❌ Error en logout:", error);
+    return res.status(500).json({ ok: false, mensaje: "Error interno del servidor" });
+  }
+});
+
 // ===== Ruta: Enviar correo de recuperación de contraseña =====
 app.post("/api/enviar_correo_recuperacion", async (req, res) => {
   const { nombre_usuario } = req.body;
@@ -168,7 +205,7 @@ app.post("/api/enviar_correo_recuperacion", async (req, res) => {
     // 🔹 Generar un token temporal (por ejemplo JWT o un UUID)
     const token = jwt.sign(
       { nombre_usuario }, 
-      process.env.JWT_SECRET || "clave_secreta_jaxtec", 
+      process.env.JWT_SECRET || "SECRETO_ELIMINADO", 
       { expiresIn: "1h" } // válido por 1 hora
     );
 
@@ -183,26 +220,30 @@ app.post("/api/enviar_correo_recuperacion", async (req, res) => {
 
     await transporter.verify();
 
-    // 🔹 Configurar correo con botón
-    const mailOptions = {
-      from: `"Soporte JAXTEC" <${process.env.MAIL_USER || "jaxtec1@gmail.com"}>`,
-      to: correo_usuario,
-      subject: "Recuperación de contraseña - JAXTEC",
-      html: `
-        <div style="font-family: Arial; background:#fffbe6; border:1px solid #fdd835; border-radius:10px; padding:20px; text-align:center;">
-          <h2 style="color:#fdd835;">JAXTEC</h2>
-          <p>Hola ${nombre_usuario},</p>
-          <p>Haz clic en el botón para restablecer tu contraseña:</p>
-          <a href="${process.env.FRONT_URL || "http://localhost:3000"}../contrasena.html?token=${token}" 
-             style="display:inline-block; padding:12px 25px; margin:15px 0; background:#fdd835; color:#000; font-weight:bold; text-decoration:none; border-radius:5px;">
-             Restablecer Contraseña
-          </a>
-          <p style="font-size:0.8em; color:#555;">Si no solicitaste este correo, ignóralo.</p>
-          <br/>
-          <p style="font-size:0.8em; color:#555;">© 2025 JAXTEC</p>
-        </div>
-      `,
-    };
+    ////// Construir el  // muy importante cambiar la linea de redireccionamiento cuando este en el server
+// Construir el correo para pruebas en Live Server
+const baseUrl = process.env.FRONT_URL || "http://127.0.0.1:5501";
+
+const mailOptions = {
+  from: `"Soporte JAXTEC" <${process.env.MAIL_USER || "jaxtec1@gmail.com"}>`,
+  to: correo_usuario,
+  subject: "Recuperación de contraseña - JAXTEC",
+  html: `
+    <div style="font-family: Arial; background:#fffbe6; border:1px solid #fdd835; border-radius:10px; padding:20px; text-align:center;">
+      <h2 style="color:#fdd835;">JAXTEC</h2>
+      <p>Hola ${nombre_usuario},</p>
+      <p>Haz clic en el botón para restablecer tu contraseña:</p>
+      <a href="${baseUrl}/HTML/contrasena.html?token=${token}" 
+         style="display:inline-block; padding:12px 25px; margin:15px 0; background:#fdd835; color:#000; font-weight:bold; text-decoration:none; border-radius:5px;">
+         Restablecer Contraseña
+      </a>
+      <p style="font-size:0.8em; color:#555;">Si no solicitaste este correo, ignóralo.</p>
+      <br/>
+      <p style="font-size:0.8em; color:#555;">© 2025 JAXTEC</p>
+    </div>
+  `,
+};
+
 
     const info = await transporter.sendMail(mailOptions);
 
@@ -234,7 +275,7 @@ app.post("/api/cambiar_contrasena", async (req, res) => {
 
   try {
     // 🔹 Verificar token JWT
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "clave_secreta_jaxtec");
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || "SECRETO_ELIMINADO");
     const nombre_usuario = decoded.nombre_usuario;
 
     // 🔹 Hashear nueva contraseña

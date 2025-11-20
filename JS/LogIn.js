@@ -214,38 +214,155 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // --- Redirección a Inicio ---
-  quoteBtn.addEventListener("click", () => {
-    if (localStorage.getItem("isLoggedIn") === "true") window.location.href = "Inicio.html";
-    else quoteError.style.display="block";
-  });
+  if (quoteBtn) {
+    quoteBtn.addEventListener("click", () => {
+      if (localStorage.getItem("isLoggedIn") === "true") window.location.href = "Inicio.html";
+      else quoteError.style.display="block";
+    });
+  }
 
-  // --- Modal Recuperación de contraseña ---
-  const sendForgotBtn = document.getElementById("sendForgot");
-  const forgotInput = document.getElementById("forgotUsername");
-  const sendEmailMessage = document.getElementById("sendEmailMessage");
+  // --- Funcionalidad del Modal de Recuperación ---
+  (function(){
+    const forgotBtn = document.getElementById('forgotPasswordBtn');
+    const modal = document.getElementById('forgotModal');
+    const closeBtn = document.getElementById('forgotCloseBtn');
+    const cancelBtn = document.getElementById('cancelForgot');
+    const sendBtn = document.getElementById('sendForgot');
+    const input = document.getElementById('forgotUsername');
+    const sendEmailMessage = document.getElementById('sendEmailMessage');
 
-  sendForgotBtn?.addEventListener("click", async () => {
-    const username = forgotInput.value.trim();
-    if (!username) {
-      sendEmailMessage.style.color="red";
-      sendEmailMessage.textContent="Por favor ingresa tu nombre de usuario.";
-      forgotInput.focus();
-      return;
+    function showModal() {
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      input.focus();
+      sendEmailMessage.textContent = "";
+      input.value = ""; // Limpiar input al abrir
     }
-    try {
-      const res = await fetch("http://localhost:3000/api/enviar_correo_recuperacion", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({ nombre_usuario: username })
+
+    function hideModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      input.value = ""; // Limpiar input al cerrar
+      sendEmailMessage.textContent = ""; // Limpiar mensaje al cerrar
+    }
+
+    // SOLO el botón de "¿Olvidaste tu contraseña?" debe abrir el modal
+    if (forgotBtn) {
+      forgotBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation(); // Evitar propagación del evento
+        showModal();
       });
-      const data = await res.json();
-      sendEmailMessage.style.color = res.ok ? "green" : "red";
-      sendEmailMessage.textContent = data.mensaje || (res.ok ? "Correo enviado correctamente." : "No se pudo enviar el correo.");
-    } catch(err) {
-      console.error(err);
-      sendEmailMessage.style.color="red";
-      sendEmailMessage.textContent="Error de conexión con el servidor.";
     }
-  });
+
+    // Cerrar modal con los botones X y Cancelar
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        hideModal();
+      });
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        hideModal();
+      });
+    }
+
+    // Cerrar con Escape solo si el modal está visible
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        e.preventDefault();
+        hideModal();
+      }
+    });
+
+    // Cerrar al hacer clic en el overlay (fondo), no en el contenido del modal
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        hideModal();
+      }
+    });
+
+    // Función para enviar correo de recuperación
+    if (sendBtn) {
+      sendBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const username = input.value.trim();
+        if (!username) {
+          sendEmailMessage.style.color = 'red';
+          sendEmailMessage.textContent = 'Por favor ingresa tu nombre de usuario.';
+          input.focus();
+          return;
+        }
+
+        try {
+          const res = await fetch('http://localhost:3000/api/enviar_correo_recuperacion', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre_usuario: username })
+          });
+
+          const data = await res.json();
+          sendEmailMessage.style.color = res.ok ? 'green' : 'red';
+          sendEmailMessage.textContent = data.mensaje || (res.ok ? 'Correo enviado correctamente.' : 'No se pudo enviar el correo.');
+
+          if (res.ok) {
+            setTimeout(() => {
+              hideModal();
+            }, 2500);
+          }
+
+        } catch (err) {
+          console.error(err);
+          sendEmailMessage.style.color = 'red';
+          sendEmailMessage.textContent = 'Error de conexión al intentar enviar el correo.';
+        }
+      });
+    }
+  })();
+
+  // --- Funcionalidad Mostrar/Ocultar Contraseña ---
+  (function(){
+    // Mostrar/Ocultar contraseña login
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    
+    const eyeOpenSVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>`;
+    
+    const eyeClosedSVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+      <path d="m21.64 13.18-1.36-1.18a16.7 16.7 0 0 0 3.72-4.18-16.7 16.7 0 0 0-5.64-4.32l-1.28 1.28"></path>
+      <path d="m6.36 10.82 1.36 1.18a16.7 16.7 0 0 1-3.72 4.18 16.7 16.7 0 0 1 5.64 4.32l1.28-1.28"></path>
+      <path d="m2 2 20 20"></path>
+    </svg>`;
+    
+    if (togglePassword) {
+      togglePassword.addEventListener('click', () => {
+        const type = passwordInput.type === 'password' ? 'text' : 'password';
+        passwordInput.type = type;
+        togglePassword.innerHTML = type === 'password' ? eyeOpenSVG : eyeClosedSVG;
+      });
+    }
+
+    // Mostrar/Ocultar contraseña registro
+    const newPasswordInput = document.getElementById('newPassword');
+    const toggleNewPassword = document.getElementById('toggleNewPassword');
+    if (toggleNewPassword) {
+      toggleNewPassword.addEventListener('click', () => {
+        const type = newPasswordInput.type === 'password' ? 'text' : 'password';
+        newPasswordInput.type = type;
+        toggleNewPassword.innerHTML = type === 'password' ? eyeOpenSVG : eyeClosedSVG;
+      });
+    }
+  })();
 
 });

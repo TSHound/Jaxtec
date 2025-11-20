@@ -10,7 +10,13 @@ body {
 /* Estilos para el mensaje de bienvenida del usuario */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
+}
+
+.bienvenido-texto {
+  font-weight: 600;
+  color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
 #tipo_combustible,
@@ -18,38 +24,59 @@ body {
   color: #000 !important;
 }
 
-.bienvenido-texto {
-  font-weight: bold;
-  color: #ffc107;
-}
-
-.texto-negro {
-  color: #000 !important;
-}
-.btn-warning.texto-negro,
-.btn-warning.texto-negro:hover,
-.btn-warning.texto-negro:focus,
-.btn-warning.texto-negro:active {
-  color: #000 !important; /* fuerza que el texto sea negro */
-}
-
-
 .navbar {
   background-color: #000 !important;
-  backdrop-filter: blur(5px);
+  backdrop-filter: none;
   position: fixed;
   top: 0;
   width: 100%;
   z-index: 1000;
 }
+
 .navbar .nav-link,
 .navbar .navbar-brand {
-  color: #ffffff !important;
+  color: #fff !important;
   font-weight: bold;
+  font-size: 1rem;
 }
+
+.navbar .nav-link {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
 .navbar .nav-link:hover {
   color: #ffc107 !important;
 }
+
+/* ===== NAVBAR SEARCH STYLES - BUSCADOR ESTILO INICIO ===== */
+/* Formulario de búsqueda del navbar con fondo blanco */
+.navbar #searchForm {
+  background: transparent;
+}
+
+.navbar #searchForm .form-control {
+  background: #fff !important;
+  border: 2px solid #ffc107 !important;
+  color: #000 !important;
+  border-radius: 6px !important;
+  padding: 0.375rem 0.75rem !important;
+  font-size: 0.95rem !important;
+  height: 34px !important;
+}
+
+.navbar #searchForm .form-control:focus {
+  background: #fff !important;
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25) !important;
+  color: #000 !important;
+}
+
+.navbar #searchForm .form-control::placeholder {
+  color: #6c757d !important;
+  opacity: 0.8;
+}
+
 .Titulo,
 .Cabeza,
 .text-break,
@@ -65,61 +92,147 @@ body {
 .modal-title {
   color: #fff !important;
 }
+/* Título principal estilo PerfilUsuario */
 .Titulo {
   text-align: center;
   font-size: 2.5rem;
   margin-top: 4rem;
   font-weight: bold;
-  color: #000;
+  color: #ffc107 !important; /* Título amarillo como PerfilUsuario */
 }
+
+/* Contenedor principal estilo PerfilUsuario */
 .form-section {
-  max-width: 800px;
-  margin: 2rem auto 3rem auto;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 0 16px rgba(0, 0, 0, 0.08);
-  padding: 2rem 2.5rem;
+  max-width: 900px; /* Mismo ancho que PerfilUsuario */
+  margin: 40px auto; /* Mismo margen que PerfilUsuario */
+  background: #fff !important; /* Fondo blanco garantizado */
+  border-radius: 12px; /* Mismo radio que PerfilUsuario */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); /* Misma sombra que PerfilUsuario */
+  padding: 30px 40px; /* Mismo padding que PerfilUsuario */
+  color: #000 !important; /* Texto negro para legibilidad */
 }
+
+/* Asegurar que todo dentro del formulario sea visible */
+.form-section * {
+  color: #000 !important;
+}
+
+/* Excepción para botones que necesitan su color propio */
+.form-section .btn-warning,
+.form-section .btn {
+  background: #ffc107 !important;
+  color: #000 !important;
+}
+
+/* Etiquetas del formulario */
 .form-label {
   font-weight: 600;
+  color: #000 !important; /* Texto negro para etiquetas */
+}
+
+/* Campos de solo lectura/información inmodificable */
+.form-section .form-control[readonly],
+.form-section .form-control[disabled],
+.form-section input[readonly],
+.form-section input[disabled] {
+  background-color: #f8f9fa !important; /* Fondo gris claro para campos de solo lectura */
+  border: 1px solid #dee2e6 !important;
+  color: #495057 !important; /* Texto gris oscuro visible */
+  cursor: not-allowed;
+  opacity: 1 !important; /* Asegurar que sea visible */
+}
+
+/* Información estática visible */
+.form-section .info-field,
+.form-section .readonly-field {
+  background-color: #f8f9fa !important;
+  border: 1px solid #dee2e6 !important;
+  color: #495057 !important;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Campos del formulario - fondo blanco como hoja */
+.form-section .form-control:not([readonly]):not([disabled]),
+.form-section .form-select:not([readonly]):not([disabled]) {
+  background-color: #fff !important; /* Fondo blanco puro para campos editables */
+  border: 1px solid #dee2e6 !important; /* Borde gris suave */
+  color: #000 !important; /* Texto negro */
+  border-radius: 8px !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-section .form-control:not([readonly]):not([disabled]):focus,
+.form-section .form-select:not([readonly]):not([disabled]):focus {
+  background-color: #fff !important;
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
+  color: #000 !important;
+}
+
+.form-section .form-control:not([readonly]):not([disabled])::placeholder {
+  color: #6c757d !important; /* Placeholder gris oscuro */
+  opacity: 0.8;
+}
+
+/* Texto y párrafos dentro del formulario */
+.form-section p,
+.form-section span,
+.form-section div {
+  color: #000 !important;
 }
 .btn-warning {
   color: #fff !important;
   font-weight: normal !important;
 }
-.footer,
-footer {
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
   background-color: #000 !important;
   color: #fff !important;
-  padding: 0.6rem 0;
+  padding: 40px 0 20px 0;
   text-align: center;
   margin-top: 2rem;
   font-size: 1rem;
 }
+
 .footer .row h5,
 .footer .row p {
   color: #fff !important;
   font-size: 1rem !important;
   margin-bottom: 0.6rem;
 }
+
+/* Línea divisoria del footer */
 .footer hr {
   border-color: #fff;
   opacity: 0.3;
-  margin: 0.5rem 0;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
 }
-.footer .card {
-  background-color: #111 !important;
-  color: #fff !important;
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
 }
-.footer .btn-primary {
-  background-color: #ffc107;
-  border-color: #ffc107;
-  color: #000;
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
 }
-.footer .btn-primary:hover {
-  background-color: #e0a800;
-  color: #000;
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }
+
 input[readonly] {
   background-color: #e9ecef !important;
   color: #6c757d;
@@ -195,9 +308,9 @@ input[readonly] {
   }
 }
 
-/* Form control improvements */
-.form-control,
-.form-select {
+/* Form control improvements - SOLO para elementos fuera del formulario principal */
+.form-control:not(.form-section .form-control),
+.form-select:not(.form-section .form-select) {
   background-color: rgba(255, 255, 255, 0.1) !important;
   border: 2px solid rgba(255, 193, 7, 0.3) !important;
   color: #fff !important;
@@ -207,15 +320,15 @@ input[readonly] {
   transition: all 0.3s ease !important;
 }
 
-.form-control:focus,
-.form-select:focus {
+.form-control:not(.form-section .form-control):focus,
+.form-select:not(.form-section .form-select):focus {
   background-color: rgba(255, 255, 255, 0.15) !important;
   border-color: #ffc107 !important;
   box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
   color: #fff !important;
 }
 
-.form-control::placeholder {
+.form-control:not(.form-section .form-control)::placeholder {
   color: rgba(255, 255, 255, 0.6) !important;
 }
 

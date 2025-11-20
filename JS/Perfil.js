@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
   escribir();
 
-  // --- Acceso al formulario de cotización ---
+  // Configurar acceso al formulario de cotización
   const formularioLinks = document.querySelectorAll('a[href="Formulario.html"]');
   formularioLinks.forEach(link => {
     link.addEventListener("click", (e) => {
@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         e.preventDefault();
         alert("Atención: Debes iniciar sesión.");
       }
+      // Si está logueado, se permite ir al formulario normalmente
     });
   });
 
@@ -120,6 +121,5 @@ document.addEventListener("DOMContentLoaded", async function () {
       console.error("Error al cargar mis cotizaciones:", err);
     }
   }
-
   cargarMisCotizaciones();
 });

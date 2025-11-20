@@ -20,13 +20,26 @@
     <link rel="stylesheet" href="../CSS/Carrito.css">
   </head>
   <body>
-    
-    <!-- Navbar con carrito -->
+    <!-- ===== 2. NAVBAR - BARRA DE NAVEGACIÓN RESPONSIVA ===== -->
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-          <img src="../Imagenes/TrueLogo.png" alt="JAXTEC Logo" />
+
+        <!-- Logo corporativo JAXTEC -->
+        <a class="navbar-brand" style="padding: 0; margin-right: 18px">
+          <img
+            src="../Imagenes/TrueLogo.png"
+            alt="JAXTEC Logo"
+            style="
+              height: 44px;
+              width: auto;
+              display: inline-block;
+              vertical-align: middle;
+              margin-right: 6px;
+            "
+          />
         </a>
+        
+        <!-- Botón hamburguesa para navegación móvil -->
         <button
           class="navbar-toggler"
           type="button"
@@ -38,7 +51,11 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
+        
+        <!-- Contenedor colapsable del menú principal -->
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          
+          <!-- Enlaces principales de navegación -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size: 1rem">
             <li class="nav-item">
               <a class="nav-link" href="Inicio.html">Inicio</a>
@@ -47,8 +64,10 @@
               <a class="nav-link" href="Perfil.html">Nosotros</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" href="Tienda.html">Tienda</a>
+              <a class="nav-link" href="Tienda.html">Tienda</a>
             </li>
+
+            <!-- Dropdown menú Tecnología -->
             <li class="nav-item dropdown">
               <a
                 class="nav-link dropdown-toggle"
@@ -66,7 +85,9 @@
                 <li>
                   <a class="dropdown-item" href="Baterias.html">Baterías</a>
                 </li>
-                <li><a class="dropdown-item" href="Vision.html">Visión</a></li>
+                <li>
+                  <a class="dropdown-item" href="Vision.html">Visión</a>
+                </li>
               </ul>
             </li>
             <li class="nav-item">
@@ -79,58 +100,30 @@
               <a class="nav-link" href="PerfilUsuario.html">Perfil</a>
             </li>
           </ul>
-
-          <!-- Buscador en navbar -->
-          <form
-            id="searchFormNavbar"
-            class="d-flex"
-            role="search"
-            onsubmit="event.preventDefault();"
-          >
-            <input
-              id="searchInputNavbar"
-              class="form-control me-2"
-              type="search"
-              placeholder="Buscar"
-              aria-label="Buscar"
-              style="
-                font-size: 0.95rem;
-                height: 34px;
-                border-radius: 0.3rem;
-                border: 2px solid #ffc107;
-                background: #fff;
-                color: #000;
-                padding: 0.25rem 0.75rem;
-              "
-            />
-            <button class="btn btn-outline-success btn-buscar" type="submit">
-              Buscar
-            </button>
-          </form>
-
-          <!-- Icono carrito -->
-          <a
-            href="carrito.html"
-            class="ms-3 d-flex align-items-center"
-            title="Carrito de compras"
-            style="color: #ffc107; font-size: 1.5rem"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              class="bi bi-cart"
-              viewBox="0 0 16 16"
-              style="width: 24px; height: 24px"
-            >
-              <path
-                d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6h7.22l1.25-6H3.14z"
-              />
-              <path
-                d="M5.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
-              />
-            </svg>
-          </a>
         </div>
+
+        <!-- Ícono del carrito de compras -->
+        <a
+          href="carrito.html"
+          class="ms-3 d-flex align-items-center"
+          title="Carrito de compras"
+          style="color: #ffc107; font-size: 1.5rem"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            class="bi bi-cart"
+            viewBox="0 0 16 16"
+            style="width: 24px; height: 24px"
+          >
+            <path
+              d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6h7.22l1.25-6H3.14z"
+            />
+            <path
+              d="M5.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
+            />
+          </svg>
+        </a>
       </div>
     </nav>
 
@@ -250,6 +243,54 @@
         </div>
       </div>
     </div>
+
+    <!-- ===== 5. FOOTER - INFORMACIÓN INSTITUCIONAL Y COPYRIGHT ===== -->
+    <footer class="footer">
+      
+      <!-- Información de contacto y empresa -->
+      <div class="container px-3">
+        <div class="row g-4">
+          
+          <!-- Sobre JAXTEC -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Sobre JAXTEC</h5>
+            <p class="text-white-50">
+              Fabricamos autos eléctricos con visión sustentable, tecnología
+              inteligente y compromiso con el medio ambiente.
+            </p>
+          </div>
+          
+          <!-- Información de contacto -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Contáctanos</h5>
+            <p class="text-white-50 mb-1">info@jaxtec.com</p>
+            <p class="text-white-50">+52 55 1234 5678</p>
+          </div>
+          
+          <!-- Ubicación física -->
+          <div class="col-lg-4 col-md-12 col-12 mb-3">
+            <h5 class="text-warning mb-3">Ubicación</h5>
+            <p class="text-white-50 mb-1">Av. Innovación 456</p>
+            <p class="text-white-50">Ciudad Tecnológica, México</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria completa -->
+      <hr class="border-secondary" />
+      
+      <!-- Sección de copyright -->
+      <div class="container px-3">
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="mb-0 text-white-50 small">
+              &copy; 2025 JAXTEC. Todos los derechos reservados. | Innovación en
+              movilidad eléctrica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

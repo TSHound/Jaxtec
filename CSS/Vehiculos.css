@@ -11,12 +11,13 @@ body {
 /* Estilos para el mensaje de bienvenida del usuario */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
 .background-container {
@@ -118,7 +119,8 @@ body {
     margin-bottom: 15px;
   }
 }
-.container {
+/* Container spacing - excluyendo footer */
+.container:not(.footer .container) {
   margin-top: 50px;
   margin-bottom: 50px;
   padding-left: 2.5rem;
@@ -152,12 +154,56 @@ body {
   box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
 }
 .accordion-body {
-  background-color: rgba(0, 0, 0, 0.8) !important;
+  background-color: #111111 !important;
   color: #fff !important;
   font-size: 1rem;
   line-height: 1.6;
   padding: 1.5rem;
 }
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
 @media (max-width: 768px) {
   .accordion-button {
     font-size: 1rem;
@@ -178,19 +224,6 @@ body {
   .accordion-body {
     font-size: 0.9rem;
     padding: 0.8rem;
-  }
-}
-.row.g-4 {
-  margin-bottom: 3rem;
-}
-@media (max-width: 768px) {
-  .row.g-4 {
-    margin-bottom: 2rem;
-  }
-}
-@media (max-width: 576px) {
-  .row.g-4 {
-    margin-bottom: 1.5rem;
   }
 }
 @media (max-width: 768px) {

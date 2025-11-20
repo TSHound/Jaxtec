@@ -1,31 +1,98 @@
+<!--
+================================================================================
+TIENDA.HTML - PÁGINA DE E-COMMERCE PARA AUTOPARTES DE VEHÍCULOS ELÉCTRICOS
+================================================================================
+
+DESCRIPCIÓN:
+Este archivo implementa la tienda en línea de JAXTEC, permitiendo a los usuarios
+navegar, buscar y comprar autopartes para vehículos eléctricos. Incluye funcionalidades
+de carrito de compras, búsqueda en tiempo real, gestión de inventario y validación
+de stock antes de la compra.
+
+SECCIONES DEL ARCHIVO:
+1. HEAD - Metadatos, título y enlaces a dependencias externas
+2. NAVBAR - Barra de navegación responsiva con búsqueda y carrito
+3. MAIN CONTENT - Contenedor principal con grid de productos dinámico
+4. MODAL - Ventana emergente de confirmación de carrito
+5. FOOTER - Información institucional y copyright
+6. SCRIPTS - Bootstrap JS y funcionalidad de la tienda
+
+FUNCIONALIDADES:
+- Catálogo de productos con renderizado dinámico desde API
+- Sistema de carrito de compras con validación de stock
+- Búsqueda en tiempo real por nombre de producto
+- Gestión de usuario autenticado con JWT
+- Interfaz responsive para todos los dispositivos
+- Modal de confirmación para productos agregados al carrito
+
+DEPENDENCIAS:
+- Bootstrap 5.3.2 (CSS/JS framework)
+- Google Fonts Montserrat (tipografía corporativa)
+- Tienda.css (estilos específicos de la página)
+- Tienda.js (lógica de carrito y API calls)
+
+INTEGRACIONES:
+- API REST backend para productos y carrito
+- Sistema de autenticación JWT
+- Base de datos MySQL para inventario
+- Carrito temporal localStorage para usuarios no autenticados
+
+COMPATIBILIDAD:
+- Navegadores modernos (Chrome, Firefox, Safari, Edge)
+- Dispositivos móviles y tablets
+- Resoluciones desde 320px hasta 1920px+
+- Compatible con lectores de pantalla (ARIA)
+
+ÚLTIMA ACTUALIZACIÓN: Octubre 2025
+================================================================================
+-->
+
 <!DOCTYPE html>
 <html lang="es">
+  <!-- ===== 1. HEAD - METADATOS Y DEPENDENCIAS EXTERNAS ===== -->
   <head>
+    <!-- Configuración básica del documento -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tienda de Autopartes - JAXTEC</title>
+    <title>Tienda - JAXTEC</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap 5.3.2 - Framework CSS/JS para diseño responsive -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts - Tipografía corporativa Montserrat -->
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
 
+    <!-- Estilos específicos de la tienda -->
     <link rel="stylesheet" href="../CSS/Tienda.css" />
   </head>
+
   <body>
-    <!-- Navbar con sección Tienda añadida -->
+    <!-- ===== 2. NAVBAR - BARRA DE NAVEGACIÓN RESPONSIVA ===== -->
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-          <img src="../Imagenes/TrueLogo.png" alt="JAXTEC Logo" />
+
+        <!-- Logo corporativo JAXTEC -->
+        <a class="navbar-brand" style="padding: 0; margin-right: 18px">
+          <img
+            src="../Imagenes/TrueLogo.png"
+            alt="JAXTEC Logo"
+            style="
+              height: 44px;
+              width: auto;
+              display: inline-block;
+              vertical-align: middle;
+              margin-right: 6px;
+            "
+          />
         </a>
+        
+        <!-- Botón hamburguesa para navegación móvil -->
         <button
           class="navbar-toggler"
           type="button"
@@ -37,7 +104,11 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
+        
+        <!-- Contenedor colapsable del menú principal -->
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          
+          <!-- Enlaces principales de navegación -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size: 1rem">
             <li class="nav-item">
               <a class="nav-link" href="Inicio.html">Inicio</a>
@@ -46,8 +117,10 @@
               <a class="nav-link" href="Perfil.html">Nosotros</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" href="Tienda.html">Tienda</a>
+              <a class="nav-link" href="Tienda.html">Tienda</a>
             </li>
+
+            <!-- Dropdown menú Tecnología -->
             <li class="nav-item dropdown">
               <a
                 class="nav-link dropdown-toggle"
@@ -65,7 +138,9 @@
                 <li>
                   <a class="dropdown-item" href="Baterias.html">Baterías</a>
                 </li>
-                <li><a class="dropdown-item" href="Vision.html">Visión</a></li>
+                <li>
+                  <a class="dropdown-item" href="Vision.html">Visión</a>
+                </li>
               </ul>
             </li>
             <li class="nav-item">
@@ -78,84 +153,50 @@
               <a class="nav-link" href="PerfilUsuario.html">Perfil</a>
             </li>
           </ul>
-
-          <!-- Buscador en navbar -->
-          <form
-            id="searchFormNavbar"
-            class="d-flex"
-            role="search"
-            onsubmit="event.preventDefault();"
-          >
-            <input
-              id="searchInputNavbar"
-              class="form-control me-2"
-              type="search"
-              placeholder="Buscar"
-              aria-label="Buscar"
-              style="
-                font-size: 0.95rem;
-                height: 34px;
-                border-radius: 0.3rem;
-                border: 2px solid #ffc107;
-                background: #fff;
-                color: #000;
-                padding: 0.25rem 0.75rem;
-              "
-            />
-            <button class="btn btn-outline-success btn-buscar" type="submit">
-              Buscar
-            </button>
           </form>
-
-          <!-- Icono carrito -->
-          <a
-            href="carrito.html"
-            class="ms-3 d-flex align-items-center"
-            title="Carrito de compras"
-            style="color: #ffc107; font-size: 1.5rem"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              class="bi bi-cart"
-              viewBox="0 0 16 16"
-              style="width: 24px; height: 24px"
-            >
-              <path
-                d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6h7.22l1.25-6H3.14z"
-              />
-              <path
-                d="M5.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
-              />
-            </svg>
-          </a>
         </div>
+
+        <!-- Ícono del carrito de compras -->
+        <a
+          href="carrito.html"
+          class="ms-3 d-flex align-items-center"
+          title="Carrito de compras"
+          style="color: #ffc107; font-size: 1.5rem"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            class="bi bi-cart"
+            viewBox="0 0 16 16"
+            style="width: 24px; height: 24px"
+          >
+            <path
+              d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6h7.22l1.25-6H3.14z"
+            />
+            <path
+              d="M5.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
+            />
+          </svg>
+        </a>
       </div>
     </nav>
 
-    <!-- Contenedor principal con título, subtítulo y barra búsqueda -->
+    <!-- ===== 3. MAIN CONTENT - CONTENEDOR PRINCIPAL DE LA TIENDA ===== -->
     <div class="main-container">
+      
+      <!-- Encabezado de la tienda -->
       <header class="main-header">
         <h1>Tienda de Autopartes JAXTEC</h1>
         <p>Encuentra las mejores piezas para tu vehículo eléctrico</p>
       </header>
 
-      <div class="search-bar">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Busca productos por nombre..."
-          aria-label="Buscar productos"
-        />
-        <button id="searchBtn">Buscar</button>
-      </div>
-
+      <!-- Grid de productos (poblado dinámicamente por JavaScript) -->
       <div class="product-grid" id="productGrid">
         <!-- Las tarjetas de productos se renderizan dinámicamente desde JS -->
       </div>
     </div>
 
-    <!-- Modal para el carrito -->
+    <!-- ===== 4. MODAL - VENTANA EMERGENTE DE CONFIRMACIÓN DE CARRITO ===== -->
     <div
       class="modal fade"
       id="cartModal"
@@ -165,6 +206,8 @@
     >
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
+          
+          <!-- Encabezado del modal -->
           <div class="modal-header bg-warning">
             <h5 class="modal-title" id="cartModalLabel">
               Producto agregado al carrito
@@ -176,6 +219,8 @@
               aria-label="Cerrar"
             ></button>
           </div>
+          
+          <!-- Cuerpo del modal con información del producto -->
           <div class="modal-body d-flex flex-column align-items-center">
             <img
               id="cartProductImg"
@@ -191,6 +236,8 @@
               Puedes continuar comprando o proceder al pago.
             </p>
           </div>
+          
+          <!-- Pie del modal con opciones de acción -->
           <div class="modal-footer">
             <button
               type="button"
@@ -205,8 +252,60 @@
       </div>
     </div>
 
-    <!-- Bootstrap JS Bundle -->
+    <!-- ===== 5. FOOTER - INFORMACIÓN INSTITUCIONAL Y COPYRIGHT ===== -->
+    <footer class="footer">
+      
+      <!-- Información de contacto y empresa -->
+      <div class="container px-3">
+        <div class="row g-4">
+          
+          <!-- Sobre JAXTEC -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Sobre JAXTEC</h5>
+            <p class="text-white-50">
+              Fabricamos autos eléctricos con visión sustentable, tecnología
+              inteligente y compromiso con el medio ambiente.
+            </p>
+          </div>
+          
+          <!-- Información de contacto -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Contáctanos</h5>
+            <p class="text-white-50 mb-1">info@jaxtec.com</p>
+            <p class="text-white-50">+52 55 1234 5678</p>
+          </div>
+          
+          <!-- Ubicación física -->
+          <div class="col-lg-4 col-md-12 col-12 mb-3">
+            <h5 class="text-warning mb-3">Ubicación</h5>
+            <p class="text-white-50 mb-1">Av. Innovación 456</p>
+            <p class="text-white-50">Ciudad Tecnológica, México</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria completa -->
+      <hr class="border-secondary" />
+      
+      <!-- Sección de copyright -->
+      <div class="container px-3">
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="mb-0 text-white-50 small">
+              &copy; 2025 JAXTEC. Todos los derechos reservados. | Innovación en
+              movilidad eléctrica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== 6. SCRIPTS - JAVASCRIPT Y FUNCIONALIDAD ===== -->
+    
+    <!-- Bootstrap 5.3.2 JS Bundle - Funcionalidad de componentes -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Tienda.js - Lógica específica de carrito y API calls -->
     <script src="../JS/Tienda.js"></script>
   </body>
 </html>

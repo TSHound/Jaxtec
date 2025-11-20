@@ -1,66 +1,117 @@
-/* Perfil.css */
+/*
+================================================================================
+PERFIL.CSS - HOJA DE ESTILOS PARA LA PÁGINA "SOBRE NOSOTROS" DE JAXTEC
+================================================================================
+
+DESCRIPCIÓN:
+Este archivo contiene los estilos específicos para la página Perfil.html, que presenta
+información institucional de JAXTEC con efecto typewriter y diseño responsivo.
+
+SECCIONES DEL ARCHIVO:
+1. CONFIGURACIÓN BASE Y TIPOGRAFÍA
+2. NAVBAR - BARRA DE NAVEGACIÓN FIJA
+3. CONTENIDO PRINCIPAL - TÍTULOS Y ELEMENTOS CENTRALES
+4. FOOTER - PIE DE PÁGINA INSTITUCIONAL
+5. MODALES - VENTANAS EMERGENTES Y NOTIFICACIONES
+6. RESPONSIVE DESIGN - ADAPTACIÓN A DISPOSITIVOS MÓVILES
+
+DEPENDENCIAS:
+- Bootstrap 5.3.2 (framework CSS base)
+- Google Fonts Montserrat (tipografía principal)
+- Perfil.js (para efectos de typewriter)
+
+COMPATIBILIDAD:
+- Navegadores modernos (Chrome, Firefox, Safari, Edge)
+- Dispositivos móviles y tablets
+- Resoluciones desde 320px hasta 1920px+
+
+ÚLTIMA ACTUALIZACIÓN: Octubre 2025
+================================================================================
+*/
+
+/* ===== 1. CONFIGURACIÓN BASE Y TIPOGRAFÍA ===== */
+
+/* Configuración global del body */
 body {
   font-family: "Montserrat", sans-serif;
   background-color: #18191a !important;
   margin: 0;
-  padding-top: 70px;
+  padding-top: 70px; /* Espacio para navbar fijo */
   font-size: 1.2rem;
   color: #fff;
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* ===== USER WELCOME STYLES - MENSAJE DE BIENVENIDA ===== */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
+/* ===== USER WELCOME STYLES - MENSAJE DE BIENVENIDA ===== */
+.bienvenido-usuario {
+  margin-right: 15px;
+  padding: 4px 6px;
+}
+
+.bienvenido-texto {
+  font-weight: 600;
+  color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
+}
+
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
 .navbar {
   background-color: #000 !important;
   backdrop-filter: none;
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
+
 .navbar .nav-link,
 .navbar .navbar-brand {
   color: #fff !important;
   font-weight: bold;
   font-size: 1rem;
 }
+
 .navbar .nav-link {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
+
+/* Efecto hover en links de navegación */
 .navbar .nav-link:hover {
   color: #ffc107 !important;
 }
+
+/* Responsive para pantallas medianas */
 @media (max-width: 991.98px) {
   .navbar .nav-link,
   .navbar .navbar-brand {
     font-size: 0.95rem;
   }
 }
+/* ===== 3. CONTENIDO PRINCIPAL - TÍTULOS Y ELEMENTOS CENTRALES ===== */
+
+/* Configuración general para elementos principales */
 .Titulo,
 .Cabeza,
 .text-break,
 .perfil-image,
-.footer,
-.footer .row h5,
-.footer .row p,
-.footer .card,
-.footer .card-title,
-.footer .card-text,
-.footer .btn,
 .modal-body,
 .modal-title {
   color: #fff !important;
 }
+
+/* Título principal de la página */
 .Titulo {
   text-align: center;
   font-size: 3rem;
@@ -68,6 +119,8 @@ body {
   font-weight: bold;
   color: #fff !important;
 }
+
+/* Imagen de perfil circular con borde dorado */
 .perfil-image {
   width: 200px;
   height: 200px;
@@ -75,10 +128,12 @@ body {
   border-radius: 50%;
   margin: 1rem auto;
   display: block;
-  border: 4px solid #ffc107;
-  background-color: #111;
+  border: 4px solid #ffc107; /* Borde dorado */
+  background-color: #111111;
   padding: 10px;
 }
+
+/* Subtítulo secundario */
 .Cabeza {
   font-size: 2rem;
   text-align: center;
@@ -86,6 +141,8 @@ body {
   color: #fff !important;
   font-weight: bold;
 }
+
+/* Contenedor de texto principal con efecto typewriter */
 .text-break {
   max-width: 800px;
   margin: 1rem auto 3rem auto;
@@ -94,64 +151,86 @@ body {
   text-align: justify;
   padding: 0 1rem;
   color: #fff !important;
-  min-height: 150px;
+  min-height: 150px; /* Altura mínima para el efecto typewriter */
 }
-.footer,
-footer {
+/* ===== 4. FOOTER - PIE DE PÁGINA INSTITUCIONAL ===== */
+
+/* Configuración principal del footer */
+footer,
+.footer {
   background-color: #000 !important;
   color: #fff !important;
-  padding: 0.6rem 0;
+  padding: 40px 0 20px 0;
   text-align: center;
   margin-top: 2rem;
   font-size: 1rem;
 }
+
+/* Estilos para títulos y párrafos del footer */
 .footer .row h5,
 .footer .row p {
   color: #fff !important;
   font-size: 1rem !important;
   margin-bottom: 0.6rem;
 }
+
+/* Línea divisoria del footer */
 .footer hr {
   border-color: #fff;
   opacity: 0.3;
-  margin: 0.5rem 0;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
 }
-.footer .card {
-  background-color: #111 !important;
-  color: #fff !important;
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
 }
-.footer .btn-primary {
-  background-color: #ffc107;
-  border-color: #ffc107;
-  color: #000;
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
 }
-.footer .btn-primary:hover {
-  background-color: #e0a800;
-  color: #000;
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }
+
+/* ===== 5. MODALES - VENTANAS EMERGENTES Y NOTIFICACIONES ===== */
+
+/* Botones de estilo outline con colores corporativos */
 .btn-outline-success {
   color: #ffc107;
   border-color: #ffc107;
 }
+
 .btn-outline-success:hover {
   background-color: #ffc107;
   color: #000;
 }
+
+/* Estilos para el cuerpo del modal */
 .modal-body {
   font-size: 1rem;
   color: #fff !important;
   background: #111 !important;
 }
+
+/* Título del modal */
 .modal-title {
   font-weight: bold;
   color: #fff !important;
 }
 
-/* Estilos para el modal */
+/* Estilos para texto oscuro en modales */
 .mb-0 text-dark{
   color:white;
 }
 
+/* Contenedor personalizado para modales */
 .modal-content-custom {
   background-color: #000000; /* Fondo oscuro para contraste */
   color: white; /* Texto blanco */
@@ -162,21 +241,21 @@ footer {
   text-align: center;
 }
 
-/* Título del modal */
+/* Título del modal personalizado */
 .modal-content-custom h2 {
   color: white; /* Blanco */
   font-size: 1.5rem;
   margin-bottom: 10px;
 }
 
-/* Texto del modal */
+/* Texto del modal personalizado */
 .modal-content-custom p {
   color: white; /* Blanco */
   font-size: 1rem;
   margin-bottom: 20px;
 }
 
-/* Botón cerrar */
+/* Botón cerrar del modal personalizado */
 .modal-content-custom button {
   background-color: #ffc107;
   border: none;
@@ -192,15 +271,17 @@ footer {
   color: #000;
 }
 
-/* Responsive improvements for Perfil */
+/* ===== 6. RESPONSIVE DESIGN - ADAPTACIÓN A DISPOSITIVOS MÓVILES ===== */
 
-/* Logo container responsive */
+/* Mejoras responsive generales */
+
+/* Contenedor del logo responsivo */
 .logo-container {
   max-width: 100%;
   overflow: hidden;
 }
 
-/* Purpose section responsive */
+/* Sección de propósito con fondo semitransparente */
 .purpose-section {
   background-color: rgba(0, 0, 0, 0.3);
   border-radius: 15px;
@@ -208,6 +289,7 @@ footer {
   margin: 20px 0;
 }
 
+/* Texto con efecto typewriter */
 .typewriter-text {
   font-size: 1.2rem;
   line-height: 1.7;
@@ -216,7 +298,9 @@ footer {
   min-height: 150px;
 }
 
-/* Responsive breakpoints */
+/* === BREAKPOINTS RESPONSIVE === */
+
+/* Pantallas grandes (1200px+) */
 @media (max-width: 1200px) {
   .Titulo {
     font-size: 2.5rem;
@@ -229,6 +313,7 @@ footer {
   }
 }
 
+/* Pantallas medianas (992px+) */
 @media (max-width: 992px) {
   .Titulo {
     font-size: 2.2rem;
@@ -253,6 +338,7 @@ footer {
   }
 }
 
+/* Tablets (768px+) */
 @media (max-width: 768px) {
   body {
     font-size: 1rem;
@@ -292,7 +378,9 @@ footer {
     padding: 15px;
   }
 
-  /* Search form responsive */
+/* --- Dispositivos móviles (768px y menos) --- */
+@media (max-width: 768px) {
+  /* Buscador responsivo */
   #searchForm {
     width: 100%;
     margin-top: 15px;
@@ -302,73 +390,108 @@ footer {
     flex: 1;
   }
 
-  /* Footer responsive */
-  .footer {
-    text-align: center;
+  /* Logo section */
+  .logo-section {
+    padding: 100px 15px 60px;
+  }
+
+  .logo-section img {
+    max-width: 80%;
+    height: auto;
+  }
+
+  .logo-section p {
+    font-size: 1.1rem;
+  }
+
+  /* Carousel */
+  .carousel-img {
+    height: 250px;
+  }
+
+  /* Secciones generales */
+  .section {
+    padding: 40px 0;
+  }
+
+  /* Giant image */
+  .giant-image {
+    min-height: 300px;
+  }
+
+  /* Tipografía */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .text-yellow {
+    font-size: 1.75rem;
   }
 }
 
+/* --- Móviles pequeños (576px y menos) --- */
 @media (max-width: 576px) {
-  .Titulo {
+  /* Logo section */
+  .logo-section {
+    padding: 80px 10px 50px;
+  }
+
+  .logo-section p {
+    font-size: 1rem;
+  }
+
+  /* Innovation section */
+  #seccion-imagen {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  #img-innovacion {
+    max-width: 90vw;
+  }
+
+  /* Carousel */
+  .carousel-img {
+    height: 200px;
+  }
+
+  /* Secciones */
+  .section {
+    padding: 30px 0;
+  }
+
+  /* Giant image */
+  .giant-image {
+    min-height: 250px;
+  }
+
+  .giant-image .text-box {
+    padding: 20px;
+  }
+
+  .giant-image .text-box h2 {
     font-size: 1.5rem;
-    margin-top: 1.5rem;
   }
 
-  .perfil-image {
-    width: 120px;
-    height: 120px;
-    border-width: 3px;
-    padding: 8px;
-  }
-
-  .Cabeza {
-    font-size: 1.4rem;
-    margin-top: 0.8rem;
-  }
-
-  .typewriter-text {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    min-height: 120px;
-  }
-
-  .purpose-section {
-    padding: 15px 10px;
-    margin: 10px 0;
-    border-radius: 10px;
-  }
-}
-
-@media (max-width: 480px) {
-  .Titulo {
-    font-size: 1.3rem;
-  }
-
-  .perfil-image {
-    width: 100px;
-    height: 100px;
-  }
-
-  .Cabeza {
-    font-size: 1.2rem;
-  }
-
-  .typewriter-text {
+  .giant-image .text-box p {
     font-size: 0.9rem;
-    min-height: 100px;
+  }
+
+  /* Tipografía */
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .text-yellow {
+    font-size: 1.5rem;
   }
 }
-
-/* Container improvements */
-.container-fluid,
-.container {
-  max-width: 100%;
-}
-
-/* Text improvements for small screens */
-@media (max-width: 768px) {
-  .text-break {
-    text-align: left;
-    padding: 0;
-  }
 }

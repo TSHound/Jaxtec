@@ -1,42 +1,161 @@
+/* Estilo general del body */
 body {
-  background-color: #1c1c1c;
-  color: #fff;
   font-family: "Montserrat", sans-serif;
+  background-color: #18191a !important;
+  margin: 0;
+  padding-top: 70px; /* Espacio para navbar fija */
+  font-size: 1rem;
+  color: #fff;
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* Estilos para el mensaje de bienvenida del usuario logueado */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
+.navbar {
+  background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.navbar .nav-link {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* Contenedor de tabla */
 .table-container {
   max-width: 1200px;
   margin: 40px auto;
-  padding: 0 15px;
+  padding: 20px;
+  
+  border-radius: 8px;
 }
+
+.table-container h2 {
+  color: #fff;
+  text-align: left;
+  margin-bottom: 20px;
+  font-weight: 20;
+  
+}
+
+/* FILTROS */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filters input,
+.filters select {
+  flex: 1; /* Ocupa todo el ancho disponible */
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #6c757d;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.filters input::placeholder { 
+  color: #fff; 
+}
+
+.filters select option { 
+  background-color: #1a1a1a; 
+  color: #fff; 
+}
+
+/* TABLA CON SCROLL */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Título principal */
 h2 {
   color: #f5b400;
   margin-bottom: 20px;
+  text-align: left; 
+  font-weight: 20;
 }
+
+/* Tabla */
 table {
-  background-color: #2a2a2a;
-  border: 1px solid #f5b400;
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1f1f1f;
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
 }
-thead th {
-  background-color: #000;
-  color: #f5b400;
-  text-align: center;
-}
-tbody td {
-  text-align: center;
+
+table th, table td {
+  padding: 12px 15px;
+  text-align: left;
   vertical-align: middle;
+  white-space: nowrap;
+  border: none;
 }
+
+/* Encabezados de la tabla */
+thead th {
+  background-color: #000; /* Fondo negro */
+  color: #ffc107;         /* Texto amarillo */
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 2px solid #ffc107;
+}
+
+/* Celdas de la tabla */
+tbody td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 8px;
+  color: #fff;
+  border-bottom: 1px solid #444;
+}
+
+/* Filas alternas para mejor lectura */
+tbody tr:nth-child(even) {
+  background-color: #1a1a1a;
+}
+
+/* Hover en filas */
+tbody tr:hover {
+  background-color: #2a2a2a;
+}
+
+/* BOTONES */
+.btn {
+  font-size: 0.85rem;
+}
+
+/* Botón eliminar */
 .btn-delete {
   background-color: #c62828;
   border: none;
@@ -49,15 +168,62 @@ tbody td {
 .btn-delete:hover {
   background-color: #a01414;
 }
-#searchInput {
-  max-width: 400px;
+
+/* Input de búsqueda y filtros */
+#searchInput,
+#filterEstado {
+  max-width: 4000px;
   margin-bottom: 20px;
-  border: 2px solid #f5b400;
+  border: 2px solid #6c757d;
   border-radius: 4px;
-  padding: 8px 12px;
-  background-color: #1c1c1c;
+  padding: 8px 20px;
+  background-color: #1a1a1a;
   color: #fff;
 }
+
 #searchInput::placeholder {
-  color: #bbb;
+  color: #fff;
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }

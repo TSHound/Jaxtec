@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (navbar) {
           const userDiv = document.createElement("div");
           userDiv.className = "ms-auto bienvenido-usuario";
-
+          
           const welcomeText = document.createElement("span");
           welcomeText.className = "bienvenido-texto";
           welcomeText.textContent = `Bienvenido, ${userData.nombre_usuario || "usuario"}`;
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
         
         // Determinar si está agotado y configurar botón accordingly
         const isAgotado = art.cantidad_artículo === 0;
-        const estadoTexto = isAgotado ? "Agotado" : `Existencias: ${art.cantidad_artículo}`;
+        const estadoTexto = isAgotado ? "Agotado" : `Disponibles: ${art.cantidad_artículo}`;
         const botonTexto = isAgotado ? "Agotado" : "Agregar al carrito";
         const botonClase = isAgotado ? "btn btn-secondary" : "btn btn-warning add-to-cart-btn";
         const botonDisabled = isAgotado ? "disabled" : "";
@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="card-body text-center">
               <h5 class="card-title">${art.nombre_artículo}</h5>
               <p class="card-text">${estadoTexto}</p>
-              <p class="card-text">Precio: $${art.precio_artículo}</p>
+              <p class="card-text">$${art.precio_artículo}</p>
               ${!isAgotado ? `
                 <div class="quantity-selector mb-3">
                   <label for="cantidad-${art.id_artículo}" class="form-label">Cantidad:</label>
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
           }
 
-          // �🟢 Si el usuario NO está logueado, guardamos en carrito temporal local
+          // �� Si el usuario NO está logueado, guardamos en carrito temporal local
           if (!isLoggedIn) {
             let carritoTemporal = JSON.parse(localStorage.getItem("carritoTemporalDetallado")) || [];
 
@@ -183,17 +183,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   cargarArticulos();
 
-  // --- Bloquear acceso al formulario si no está logueado ---
+  // Configurar acceso al formulario de cotización
   const formularioLinks = document.querySelectorAll('a[href="Formulario.html"]');
-  formularioLinks.forEach((link) => {
+  formularioLinks.forEach(link => {
     link.addEventListener("click", (e) => {
       if (!isLoggedIn) {
         e.preventDefault();
-        const confirmLogin = confirm(
-          "Debes iniciar sesión para acceder al formulario.\n\n¿Deseas hacerlo ahora?"
-        );
-        if (confirmLogin) window.location.href = "Login.html";
+        alert("Atención: Debes iniciar sesión.");
       }
+      // Si está logueado, se permite ir al formulario normalmente
     });
   });
 });

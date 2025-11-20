@@ -1,54 +1,57 @@
 body {
-  background-color: #1c1c1c;
+  background-color: #18191a !important;
   color: #000;
   font-family: "Montserrat", sans-serif;
   margin: 0;
   padding: 0;
+  padding-top: 70px; /* Espacio para el navbar fijo */
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* ===== USER WELCOME STYLES - MENSAJE DE BIENVENIDA ===== */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
-/* Navbar */
-nav.navbar {
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
+.navbar {
   background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
-nav.navbar .navbar-brand img {
-  height: 44px;
-  width: auto;
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 6px;
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
 }
-nav.navbar .navbar-brand {
-  padding: 0;
+
+.navbar .nav-link {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
-nav.navbar .nav-link,
-nav.navbar .navbar-nav .nav-link {
-  color: #fff;
-  font-weight: 600;
+
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
 }
-nav.navbar .nav-link:hover,
-nav.navbar .navbar-nav .nav-link:hover {
-  color: #ffc107;
-}
-nav.navbar .dropdown-menu {
-  background-color: #222;
-}
-nav.navbar .dropdown-item {
-  color: #fff;
-}
-nav.navbar .dropdown-item:hover {
-  background-color: #ffc107;
-  color: #000;
+
+/* Container flexbox para distribución correcta de elementos */
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
 }
 
 /* Botón búsqueda navbar */
@@ -71,12 +74,24 @@ nav.navbar .dropdown-item:hover {
 /* Contenedor principal */
 .main-container {
   max-width: 1200px;
-  margin: 40px auto 60px;
+  margin: 40px auto 40px auto; /* Margen simétrico: superior e inferior iguales */
   background: #fff;
   border-radius: 12px;
   padding: 30px 40px;
   color: #000;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+}
+
+/* Excepción: El footer no debe heredar estilos de container */
+footer .container,
+.footer .container {
+  max-width: none !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 15px !important;
+  box-shadow: none !important;
+  color: #fff !important;
 }
 
 /* Título y subtítulo */
@@ -133,52 +148,109 @@ nav.navbar .dropdown-item:hover {
 /* Grid productos */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
 }
+
+/* Tarjeta de producto con altura uniforme */
 .product-card {
   background-color: #f5f5f5;
   border: 1px solid #ffc107;
   border-radius: 10px;
-  padding: 15px;
+  padding: 0;
   text-align: center;
   transition: transform 0.2s;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  height: 400px; /* Altura fija para uniformidad */
 }
+
 .product-card:hover {
-  transform: scale(1.05);
+  transform: scale(1.02);
   box-shadow: 0 6px 15px rgb(0 0 0 / 0.2);
 }
-.product-card img {
-  max-width: 100%;
-  height: 150px;
-  object-fit: contain;
-  margin-bottom: 12px;
+
+/* Estructura interna de Bootstrap card */
+.product-card .card {
+  height: 100%;
+  border: none;
+  background: transparent;
 }
-.product-card h3 {
-  margin: 8px 0;
+
+.product-card .card-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+/* Título del producto */
+.product-card .card-title {
   color: #333;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
-.product-card p {
+
+/* Texto de información del producto */
+.product-card .card-text {
   color: #555;
-  font-size: 1rem;
-  margin-bottom: 14px;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  flex-shrink: 0;
 }
-.product-card button {
+
+/* Selector de cantidad */
+.quantity-selector {
+  margin-bottom: 15px;
+  flex-shrink: 0;
+}
+
+.quantity-selector .form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.cantidad-input {
+  width: 80px !important;
+  margin: 0 auto !important;
+  text-align: center;
+  border: 2px solid #ffc107 !important;
+  border-radius: 5px !important;
+  padding: 5px !important;
+}
+
+/* Botón de agregar al carrito */
+.product-card .btn {
   background-color: #ffc107;
   border: none;
-  padding: 10px 22px;
+  padding: 10px 20px;
   border-radius: 6px;
   font-weight: 700;
   color: #000;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  margin-top: auto; /* Esto empuja el botón hacia abajo */
+  width: 100%;
+  flex-shrink: 0;
 }
-.product-card button:hover {
+
+.product-card .btn:hover {
   background-color: #d99a00;
+}
+
+.product-card .btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.product-card .btn-secondary:hover {
+  background-color: #6c757d;
 }
 
 /* Modal login personalizado */
@@ -221,4 +293,166 @@ nav.navbar .dropdown-item:hover {
 }
 #loginModal .modal-content-custom button:hover {
   background-color: #e6b800;
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1; /* Mantener el footer por debajo de modales */
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+/* --- Dispositivos móviles (768px y menos) --- */
+@media (max-width: 768px) {
+  /* Buscador responsivo */
+  #searchForm {
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  #searchInput {
+    flex: 1;
+  }
+
+  /* Logo section */
+  .logo-section {
+    padding: 100px 15px 60px;
+  }
+
+  .logo-section img {
+    max-width: 80%;
+    height: auto;
+  }
+
+  .logo-section p {
+    font-size: 1.1rem;
+  }
+
+  /* Carousel */
+  .carousel-img {
+    height: 250px;
+  }
+
+  /* Secciones generales */
+  .section {
+    padding: 40px 0;
+  }
+
+  /* Giant image */
+  .giant-image {
+    min-height: 300px;
+  }
+
+  /* Tipografía */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .text-yellow {
+    font-size: 1.75rem;
+  }
+}
+
+/* --- Móviles pequeños (576px y menos) --- */
+@media (max-width: 576px) {
+  /* Logo section */
+  .logo-section {
+    padding: 80px 10px 50px;
+  }
+
+  .logo-section p {
+    font-size: 1rem;
+  }
+
+  /* Innovation section */
+  #seccion-imagen {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  #img-innovacion {
+    max-width: 90vw;
+  }
+
+  /* Carousel */
+  .carousel-img {
+    height: 200px;
+  }
+
+  /* Secciones */
+  .section {
+    padding: 30px 0;
+  }
+
+  /* Giant image */
+  .giant-image {
+    min-height: 250px;
+  }
+
+  .giant-image .text-box {
+    padding: 20px;
+  }
+
+  .giant-image .text-box h2 {
+    font-size: 1.5rem;
+  }
+
+  .giant-image .text-box p {
+    font-size: 0.9rem;
+  }
+
+  /* Tipografía */
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .text-yellow {
+    font-size: 1.5rem;
+  }
 }

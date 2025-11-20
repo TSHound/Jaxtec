@@ -1,59 +1,133 @@
 body {
   font-family: "Montserrat", sans-serif;
-  background-color: #000;
-  color: #fff;
+  background-color: #18191a !important;
   margin: 0;
-  padding: 0;
+  padding-top: 30px; /* Espacio para navbar fija */
+  font-size: 1rem;
+  color: #fff;
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* Estilos para el mensaje de bienvenida del usuario logueado */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
-/* Navbar */
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
 .navbar {
-  background-color: #000;
+  background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
-.navbar .navbar-brand img {
-  height: 44px;
-  width: auto;
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
 }
+
 .navbar .nav-link {
-  color: #fff;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* BOTÓN AMARILLO JAXTEC */
+.btn-jaxtec {
+  background-color: #ffc107;
+  color: #000;
   font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
 }
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
-  color: #ffc107;
+
+/* Modal de detalles oscuro */
+#detallesPedidoModal .modal-content {
+  background-color: #1a1a1a;
+  color: #fff;
+  border-radius: 8px;
+  padding: 20px;
 }
-.navbar-toggler {
-  border-color: #ffc107;
+
+#detallesPedidoModal .modal-header,
+#detallesPedidoModal .modal-footer {
+  border-color: #333;
 }
-.navbar-toggler-icon {
+
+#detallesPedidoModal table {
+  color: #fff;
+}
+
+#detallesPedidoModal th,
+#detallesPedidoModal td {
+  border-color: #333;
+}
+
+#detallesPedidoModal .btn-close {
   filter: invert(100%);
 }
 
-.container {
-  max-width: 1100px;
-  margin: 40px auto;
-  background: #121212;
-  border-radius: 12px;
-  padding: 30px 40px;
-  box-shadow: 0 3px 8px rgb(255 193 7 / 0.3);
+.btn-jaxtec:hover {
+  background-color: #e0a800;
+  color: #000;
+  transform: scale(1.05);
 }
 
-h1 {
-  font-weight: 700;
-  font-size: 2.4rem;
+thead th {
+  padding: 12px;
+  border-bottom: 2px solid #ffc107;
+  text-align: left;
+  color: #ffc107 !important; /* Color de título amarillo */
+  font-weight: 600;
+}
+
+.container:not(.footer):not(footer .container) {
+  max-width: 1100px;
+  margin: 40px auto;
+  border-radius: 12px;
+  padding: 30px 40px;
+}
+
+h2 {
+  font-weight: 10;
+  font-size: 1.75rem;
   margin-bottom: 25px;
-  color: #ffc107;
+  color: #fff;
+  margin-left: 0px;
+  padding-left: 0;
+}
+
+/* ===== CONTENIDO PRINCIPAL FLEXIBLE ===== */
+html,
+body {
+  height: 100%; /* Permite usar todo el alto de la ventana */
+}
+
+body {
+  display: flex;
+  flex-direction: column; /* Hace que el footer se mantenga al final */
+}
+
+main {
+  flex: 1; /* Empuja el footer hacia abajo si hay poco contenido */
+}
+
+footer {
+  margin-top: auto; /* Fija el footer al final */
 }
 
 table {
@@ -61,17 +135,21 @@ table {
   border-collapse: collapse;
   color: #eee;
 }
+
 thead {
   background-color: #222;
 }
+
 thead th {
   padding: 12px;
   border-bottom: 2px solid #ffc107;
   text-align: left;
 }
+
 tbody tr:hover {
   background-color: #333;
 }
+
 tbody td {
   padding: 12px;
   border-bottom: 1px solid #444;
@@ -90,9 +168,11 @@ tbody td {
   transition: background-color 0.3s ease;
   margin-right: 8px;
 }
+
 .btn-update:hover {
   background-color: #138496;
 }
+
 .btn-delete {
   background-color: #d9534f;
   color: #fff;
@@ -103,8 +183,113 @@ tbody td {
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
+
 .btn-delete:hover {
   background-color: #c9302c;
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background: linear-gradient(to right, #000, #1a1a1a);
+  color: #fff;
+  padding: 50px 0 25px 0;
+  text-align: center;
+  margin-top: auto;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+/* ===== ESTILOS ESPECÍFICOS DE PEDIDOS ===== */
+
+/* BUSCADOR */
+#searchEstado {
+  height: 36px;
+  padding: 3px 8px;
+  font-size: 0.9rem;
+  background-color: #1a1a1a;
+  border: 1px solid #6c757d;
+  color: #fff;
+}
+
+#searchEstado::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+/* MODAL OSCURO */
+.modal-content {
+  background-color: #121212;
+  color: #fff;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: #6c757d;
+}
+
+.modal .form-control {
+  background-color: #1a1a1a;
+  color: #fff;
+  border: 1px solid #6c757d;
+}
+
+.btn-close-white {
+  filter: invert(1);
+}
+
+/* TABLA DEL MODAL */
+#detallesPedidoTabla,
+#detallesPedidoTabla td {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+
+#detallesPedidoTabla tr:nth-child(even) {
+  background-color: #1a1a1a;
+}
+
+#detallesPedidoTabla tr:hover {
+  background-color: #2a2a2a;
+}
+
+/* CABECERA DEL MODAL */
+#detallesPedidoModal thead th {
+  background-color: #2a2a2a;
+  color: #fff;
+  border-bottom: 2px solid #ffc107;
 }
 
 /* Responsive tabla */

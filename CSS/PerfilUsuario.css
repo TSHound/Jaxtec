@@ -1,51 +1,79 @@
 body {
   font-family: "Montserrat", sans-serif;
-  background-color: #000;
+  background-color: #18191a !important;
   margin: 0;
   padding: 0;
+  padding-top: 70px; /* Espacio para el navbar fijo */
   color: #fff;
 }
 
 /* Estilos para el mensaje de bienvenida del usuario */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
 .navbar {
-  background-color: #000;
+  background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
-.navbar .navbar-brand img {
-  height: 44px;
-  width: auto;
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
 }
+
 .navbar .nav-link {
-  color: #fff;
-  font-weight: 600;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
-  color: #ffc107;
+
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
 }
-.navbar-toggler {
-  border-color: #ffc107;
+
+/* Container flexbox para distribución correcta de elementos */
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
 }
-.navbar-toggler-icon {
-  filter: invert(100%);
-}
+
 .container {
   max-width: 900px;
-  margin: 40px auto;
+  margin: 40px auto 40px auto; /* Margen simétrico: superior e inferior iguales */
   background: #fff;
   border-radius: 12px;
   padding: 30px 40px;
   box-shadow: 0 3px 8px rgb(0 0 0 / 0.15);
   color: #000;
+}
+
+/* Excepción: El footer no debe heredar estilos de container */
+footer .container,
+.footer .container {
+  max-width: none !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 15px !important;
+  box-shadow: none !important;
+  color: #fff !important;
 }
 h1,
 h2,
@@ -100,6 +128,15 @@ table tbody tr:hover {
   height: 100%;
   background-color: rgba(0, 0, 0, 0.5);
 }
+
+/* Asegurar que los modales de Bootstrap estén por encima del footer */
+.modal {
+  z-index: 1055 !important;
+}
+
+.modal-backdrop {
+  z-index: 1050 !important;
+}
 .custom-modal-content {
   background: #fff;
   color: #000;
@@ -115,4 +152,65 @@ table tbody tr:hover {
   padding: 8px 15px;
   border-radius: 4px;
   cursor: pointer;
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1; /* Mantener el footer por debajo de modales */
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }

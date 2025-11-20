@@ -1,30 +1,58 @@
+/*
+  Inicio.css - Estilos para la página principal de JAXTEC
+  Descripción: Hoja de estilos completa para la landing page con diseño moderno y responsivo
+  
+  Estructura:
+    1. Base Styles - Configuración general del body y elementos base
+    2. Navbar - Navegación principal fija con estilos hover
+    3. Hero Section - Logo principal con fondo blur y overlay
+    4. Innovation Section - Sección de innovación con imagen y texto
+    5. Carousel - Carrusel de imágenes con controles
+    6. Video Section - Contenedor responsive para video de YouTube
+    7. Giant Image - Imagen hero con texto superpuesto
+    8. Models Gallery - Grid de productos con efectos hover
+    9. Footer - Footer institucional con información de contacto
+    10. Modal Styles - Estilos para modales personalizados
+    11. Responsive Design - Media queries para diferentes dispositivos
+    
+  Características:
+    - Mobile-first responsive design
+    - Efectos hover y transiciones suaves
+    - Tipografías: Montserrat y Orbitron (Google Fonts)
+    - Paleta de colores: Negro (#000), Amarillo JAXTEC (#ffc107), Blanco (#fff)
+    - Breakpoints: 576px, 768px, 992px, 1200px (Bootstrap standard)
+*/
+
+/* ===== BASE STYLES - CONFIGURACIÓN GENERAL ===== */
 body {
   font-family: "Montserrat", sans-serif;
   background-color: #18191a !important;
   margin: 0;
-  padding-top: 70px;
+  padding-top: 70px; /* Espacio para navbar fija */
   font-size: 1rem;
   color: #fff;
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* ===== USER WELCOME STYLES - MENSAJE DE BIENVENIDA ===== */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
+  font-weight: 600;
   color: #ffc107;
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
 .navbar {
   background-color: #000 !important;
   backdrop-filter: none;
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
 }
 
 .navbar .nav-link,
@@ -39,48 +67,22 @@ body {
   padding-bottom: 0.5rem;
 }
 
+/* Efecto hover en links de navegación */
 .navbar .nav-link:hover {
   color: #ffc107 !important;
 }
 
-@media (max-width: 991.98px) {
-  .navbar .nav-link,
-  .navbar .navbar-brand {
-    font-size: 0.95rem;
-  }
-}
-
+/* ===== HERO SECTION - LOGO PRINCIPAL ===== */
 .logo-section {
   position: relative;
   text-align: center;
   color: white;
   overflow: hidden;
-  margin-top: -70px;
+  margin-top: -70px; /* Compensar padding-top del body */
   padding: 120px 20px 80px;
 }
 
-@media (max-width: 991.98px) {
-  .logo-section {
-    padding-top: 110px;
-    padding-bottom: 60px;
-  }
-  #seccion-imagen {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .logo-section {
-    padding-top: 90px;
-    padding-bottom: 40px;
-  }
-  #seccion-imagen {
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-
+/* Imagen de fondo con blur effect */
 .logo-section::before {
   content: "";
   position: absolute;
@@ -91,10 +93,11 @@ body {
   background-image: url("../Imagenes/electromovilidad4.png");
   background-size: cover;
   background-position: center;
-  filter: blur(8px) brightness(0.5);
+  filter: blur(8px) brightness(0.5); /* Efecto blur y oscurecimiento */
   z-index: 0;
 }
 
+/* Logo circular con borde */
 .logo-section img {
   width: 180px;
   height: 180px;
@@ -107,6 +110,7 @@ body {
   padding: 5px;
 }
 
+/* Slogan debajo del logo */
 .logo-section p {
   font-size: 1.3rem;
   margin-top: 15px;
@@ -114,6 +118,35 @@ body {
   position: relative;
 }
 
+/* ===== INNOVATION SECTION - SECCIÓN DE INNOVACIÓN ===== */
+#seccion-imagen {
+  padding-left: 265px;
+  padding-right: 350px;
+  margin-top: 0;
+}
+
+#seccion-imagen .row.align-items-center {
+  flex-wrap: wrap;
+}
+
+#seccion-imagen .col-md-6:first-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* Imagen de innovación con borde dorado */
+#img-innovacion {
+  border: 3px solid #ffc107;
+  max-width: 100%;
+  width: 350px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===== CAROUSEL - CARRUSEL DE IMÁGENES ===== */
 .carousel {
   max-width: 1400px;
   margin: 40px auto;
@@ -130,18 +163,7 @@ body {
   object-fit: cover;
 }
 
-@media (max-width: 768px) {
-  .carousel-img {
-    height: 250px;
-  }
-}
-
-@media (max-width: 576px) {
-  .carousel-img {
-    height: 200px;
-  }
-}
-
+/* ===== CONTENT SECTIONS - SECCIONES DE CONTENIDO ===== */
 .section {
   padding: 60px 20px;
 }
@@ -152,16 +174,18 @@ body {
   border-radius: 12px;
 }
 
+/* Títulos principales en amarillo */
 .text-yellow {
   color: #ffc107;
   font-size: 3rem;
   font-weight: bold;
 }
 
+/* ===== VIDEO SECTION - CONTENEDOR DE VIDEO ===== */
 .video-container {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%;
+  padding-bottom: 56.25%; /* Aspect ratio 16:9 */
   height: 0;
   overflow: hidden;
   border-radius: 12px;
@@ -175,6 +199,7 @@ body {
   height: 100%;
 }
 
+/* ===== GIANT IMAGE - IMAGEN HERO CON TEXTO ===== */
 .giant-image {
   background-image: url("../Imagenes/electromovilidad4.png");
   background-size: cover;
@@ -189,6 +214,7 @@ body {
   position: relative;
 }
 
+/* Overlay oscuro sobre la imagen */
 .giant-image::before {
   content: "";
   position: absolute;
@@ -199,6 +225,7 @@ body {
   background-color: rgba(0, 0, 0, 0.6);
 }
 
+/* Caja de texto con fondo amarillo */
 .giant-image .text-box {
   position: relative;
   background-color: rgba(255, 204, 0, 0.85);
@@ -218,11 +245,31 @@ body {
   font-size: 1rem !important;
 }
 
+/* ===== MODELS GALLERY - GALERÍA DE MODELOS ===== */
+.model-card {
+  transition: transform 0.3s ease;
+}
+
+/* Efecto hover en las tarjetas */
+.model-card:hover {
+  transform: translateY(-5px);
+}
+
+.model-card img {
+  transition: transform 0.3s ease;
+}
+
+/* Efecto zoom en imágenes al hover */
+.model-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
 footer,
 .footer {
   background-color: #000 !important;
   color: #fff !important;
-  padding: 0.6rem 0;
+  padding: 40px 0 20px 0;
   text-align: center;
   margin-top: 2rem;
   font-size: 1rem;
@@ -235,43 +282,135 @@ footer,
   margin-bottom: 0.6rem;
 }
 
+/* Línea divisoria del footer */
 .footer hr {
   border-color: #fff;
   opacity: 0.3;
-  margin: 0.5rem 0;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
 }
 
-#seccion-imagen {
-  padding-left: 265px;
-  padding-right: 350px;
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
   margin-top: 0;
 }
 
-#seccion-imagen .row.align-items-center {
-  flex-wrap: wrap;
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }
-#seccion-imagen .col-md-6:first-child {
-  display: flex;
-  justify-content: center;
+
+/* ===== MODAL STYLES - ESTILOS PARA MODALES ===== */
+.modal-custom {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
   align-items: center;
-  margin-bottom: 30px;
+  justify-content: center;
 }
-#img-innovacion {
-  border: 3px solid #ffc107;
-  max-width: 100%;
-  width: 350px;
-  height: auto;
-  margin: 0 auto;
-  display: block;
+
+.modal-content-custom {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 30px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
+
+.modal-content-custom h2 {
+  margin-bottom: 15px;
+  color: #ffc107;
+}
+
+.modal-content-custom p#modalDesc {
+  color: #000000;
+}
+
+.modal-content-custom button {
+  background-color: #ffc107;
+  border: none;
+  padding: 10px 25px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #000;
+  font-size: 1rem;
+}
+
+.modal-content-custom button:hover {
+  background-color: #e6b800;
+}
+
+/* ===== RESPONSIVE DESIGN - DISEÑO RESPONSIVO ===== */
+
+/* --- Tablets y dispositivos medianos (992px y menos) --- */
+@media (max-width: 991.98px) {
+  /* Navbar responsivo */
+  .navbar .nav-link,
+  .navbar .navbar-brand {
+    font-size: 0.95rem;
+  }
+  
+  .navbar-collapse {
+    background-color: rgba(0, 0, 0, 0.95);
+    border-radius: 8px;
+    margin-top: 10px;
+    padding: 15px;
+  }
+
+  /* Hero section */
+  .logo-section {
+    padding-top: 110px;
+    padding-bottom: 60px;
+  }
+  
+  /* Innovation section */
+  #seccion-imagen {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  
+  #img-innovacion {
+    max-width: 320px;
+  }
+  
+  #seccion-imagen .col-md-6:last-child {
+    min-height: unset;
+  }
+}
+
+/* --- Tablets grandes (1200px y menos) --- */
+@media (max-width: 1200px) {
+  #seccion-imagen {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+/* --- Tablets (992px y más) --- */
 @media (min-width: 992px) {
   #seccion-imagen .col-md-6:first-child {
     margin-bottom: 0;
   }
+  
   #img-innovacion {
     max-width: 400px;
     margin-right: 30px;
   }
+  
   #seccion-imagen .col-md-6:last-child {
     display: flex;
     flex-direction: column;
@@ -279,49 +418,10 @@ footer,
     min-height: 320px;
   }
 }
-@media (max-width: 991.98px) {
-  #img-innovacion {
-    max-width: 320px;
-  }
-  #seccion-imagen .col-md-6:last-child {
-    min-height: unset;
-  }
-}
-@media (max-width: 575.98px) {
-  #img-innovacion {
-    max-width: 90vw;
-  }
-}
 
-/* Additional responsive improvements */
-.model-card {
-  transition: transform 0.3s ease;
-}
-
-.model-card:hover {
-  transform: translateY(-5px);
-}
-
-.model-card img {
-  transition: transform 0.3s ease;
-}
-
-.model-card:hover img {
-  transform: scale(1.05);
-}
-
-/* Responsive navbar improvements */
-@media (max-width: 991.98px) {
-  .navbar-collapse {
-    background-color: rgba(0, 0, 0, 0.95);
-    border-radius: 8px;
-    margin-top: 10px;
-    padding: 15px;
-  }
-}
-
-/* Search form responsive */
+/* --- Dispositivos móviles (768px y menos) --- */
 @media (max-width: 768px) {
+  /* Buscador responsivo */
   #searchForm {
     width: 100%;
     margin-top: 15px;
@@ -330,10 +430,8 @@ footer,
   #searchInput {
     flex: 1;
   }
-}
 
-/* Logo section responsive */
-@media (max-width: 768px) {
+  /* Logo section */
   .logo-section {
     padding: 100px 15px 60px;
   }
@@ -346,9 +444,39 @@ footer,
   .logo-section p {
     font-size: 1.1rem;
   }
+
+  /* Carousel */
+  .carousel-img {
+    height: 250px;
+  }
+
+  /* Secciones generales */
+  .section {
+    padding: 40px 0;
+  }
+
+  /* Giant image */
+  .giant-image {
+    min-height: 300px;
+  }
+
+  /* Tipografía */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .text-yellow {
+    font-size: 1.75rem;
+  }
 }
 
+/* --- Móviles pequeños (576px y menos) --- */
 @media (max-width: 576px) {
+  /* Logo section */
   .logo-section {
     padding: 80px 10px 50px;
   }
@@ -356,40 +484,28 @@ footer,
   .logo-section p {
     font-size: 1rem;
   }
-}
 
-/* Section spacing improvements */
-.section {
-  padding: 60px 0;
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 40px 0;
+  /* Innovation section */
+  #seccion-imagen {
+    padding-left: 0;
+    padding-right: 0;
   }
-}
+  
+  #img-innovacion {
+    max-width: 90vw;
+  }
 
-@media (max-width: 576px) {
+  /* Carousel */
+  .carousel-img {
+    height: 200px;
+  }
+
+  /* Secciones */
   .section {
     padding: 30px 0;
   }
-}
 
-/* Giant image responsive */
-.giant-image {
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  min-height: 400px;
-}
-
-@media (max-width: 768px) {
-  .giant-image {
-    min-height: 300px;
-  }
-}
-
-@media (max-width: 576px) {
+  /* Giant image */
   .giant-image {
     min-height: 250px;
   }
@@ -405,48 +521,8 @@ footer,
   .giant-image .text-box p {
     font-size: 0.9rem;
   }
-}
 
-/* Footer responsive improvements */
-.footer {
-  margin-top: 60px;
-}
-
-@media (max-width: 768px) {
-  .footer {
-    text-align: center;
-  }
-}
-
-/* Remove excessive padding from seccion-imagen */
-@media (max-width: 1200px) {
-  #seccion-imagen {
-    padding-left: 15px;
-    padding-right: 15px;
-  }
-}
-
-/* Improve video container responsiveness */
-.video-container {
-  max-width: 100%;
-}
-
-/* Typography responsive improvements */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2rem;
-  }
-
-  h2 {
-    font-size: 1.75rem;
-  }
-
-  .text-yellow {
-    font-size: 1.75rem;
-  }
-}
-
-@media (max-width: 576px) {
+  /* Tipografía */
   h1 {
     font-size: 1.75rem;
   }
@@ -459,46 +535,3 @@ footer,
     font-size: 1.5rem;
   }
 }
-
-/* --- Estilos migrados del <style> de Inicio.html --- */
-.modal-custom {
-  display: none; /* Oculto por defecto */
-  position: fixed;
-  z-index: 1050;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6);
-  align-items: center;
-  justify-content: center;
-}
-.modal-content-custom p#modalDesc {
-  color: #000000;
-}
-.modal-content-custom {
-  background: white;
-  border-radius: 12px;
-  padding: 20px 30px;
-  max-width: 400px;
-  text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-.modal-content-custom h2 {
-  margin-bottom: 15px;
-  color: #ffc107;
-}
-.modal-content-custom button {
-  background-color: #ffc107;
-  border: none;
-  padding: 10px 25px;
-  font-weight: 600;
-  border-radius: 6px;
-  cursor: pointer;
-  color: #000;
-  font-size: 1rem;
-}
-.modal-content-custom button:hover {
-  background-color: #e6b800;
-}
-/* --- Fin estilos migrados --- */

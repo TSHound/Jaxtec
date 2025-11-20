@@ -39,8 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
   mostrarNombreUsuario();
-  
-  // Cargar proveedores cuando la página se cargue
   cargarProveedores();
 
   // Agregar eventos a los botones existentes
@@ -174,5 +172,3 @@ proveedoresTableBody.addEventListener('click', (e) => {
     }
   }
 });
-
-document.addEventListener('DOMContentLoaded', cargarProveedores);

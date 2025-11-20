@@ -29,19 +29,27 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const navbar = document.querySelector(".navbar-collapse");
 
-        if (navbar) {
-          // Verificar si ya existe para evitar duplicados
-          const existingWelcome = document.querySelector(".bienvenido-usuario");
-          if (existingWelcome) return;
-          
-          const userDiv = document.createElement("div");
-          userDiv.className = "ms-auto bienvenido-usuario";
-          const welcomeText = document.createElement("span");
-          welcomeText.className = "bienvenido-texto";
-          welcomeText.textContent = `Bienvenido, ${usuarioData.nombre_usuario || "usuario"}`;
-          userDiv.appendChild(welcomeText);
-          navbar.appendChild(userDiv);
-        }
+    if (navbar) {
+  // Verificar si ya existe para evitar duplicados
+  const existingWelcome = document.querySelector(".bienvenido-usuario");
+  if (existingWelcome) return;
+
+  const userDiv = document.createElement("div");
+  userDiv.className = "ms-auto bienvenido-usuario";
+
+  const welcomeText = document.createElement("span");
+  welcomeText.className = "bienvenido-texto";
+  welcomeText.textContent = `Bienvenido, ${usuarioData.nombre_usuario || "usuario"}`;
+
+  // Estilo directo inline para que sea amarillo
+  welcomeText.style.color = "#ffc107"; 
+  welcomeText.style.fontWeight = "600";
+  welcomeText.style.fontSize = "0.85rem";
+
+  userDiv.appendChild(welcomeText);
+  navbar.appendChild(userDiv);
+}
+
       } else {
         const text = await res.text();
         console.warn("No se pudo obtener información del usuario:", res.status, text);

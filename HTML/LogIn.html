@@ -3,38 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iniciar Sesión</title>
+  <title>Log In - JAXTEC</title>
   <link rel="stylesheet" href="../CSS/LogIn.css" />
-  <style>
-    /* Estilos mínimos para el modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-    }
-    .modal-overlay.show { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: 8px;
-      width: 90%;
-      max-width: 420px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.3);
-      padding: 18px;
-    }
-    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-    .modal-title { font-size: 1.1rem; font-weight: 700; }
-    .modal-close { background: transparent; border: none; font-size: 1.1rem; cursor: pointer; }
-    .modal-body { margin-bottom: 12px; }
-    .modal-footer { text-align: right; }
-    .btn-secondary { background: #6c757d; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
-    .btn-primary-inline { background: #0d6efd; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
-    .form-input-inline { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
-    .helper-text { font-size: 0.9rem; color: #555; margin-top:6px; }
-  </style>
 </head>
 
 <body>
@@ -54,9 +24,15 @@
           <div id="usernameError" class="error"></div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group password-group">
           <label for="password" class="form-label">Contraseña:</label>
           <input type="password" id="password" name="password" class="form-input"/>
+          <button type="button" class="toggle-password-btn" id="togglePassword">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
           <div id="passwordError" class="error"></div>
         </div>
 
@@ -70,7 +46,6 @@
 
       <button type="button" id="showCreateAccount" class="btn-primary">Crear cuenta</button>
 
-      <!-- Botón para olvido de contraseña -->
       <div style="margin-top:10px;">
         <button type="button" id="forgotPasswordBtn" class="btn-primary" style="background:#ffc107; border:none;">
           ¿Olvidaste tu contraseña?
@@ -79,30 +54,44 @@
 
       <!-- Formulario de registro -->
       <form id="createAccountForm" style="display:none" novalidate>
-        <label for="newUsername">Nombre de usuario:</label>
-        <input type="text" id="newUsername" name="newUsername" />
-        <div id="newUsernameError" class="error"></div>
+        <div class="form-group">
+          <label for="newUsername" class="form-label">Nombre de usuario:</label>
+          <input type="text" id="newUsername" name="newUsername" class="form-input" />
+          <div id="newUsernameError" class="error"></div>
+        </div>
 
-        <label for="newPassword">Contraseña:</label>
-        <input type="password" id="newPassword" name="newPassword" />
-        <div id="newPasswordError" class="error"></div>
+        <div class="form-group password-group">
+          <label for="newPassword" class="form-label">Contraseña:</label>
+          <input type="password" id="newPassword" name="newPassword" class="form-input" />
+          <button type="button" class="toggle-password-btn" id="toggleNewPassword">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+          <div id="newPasswordError" class="error"></div>
+        </div>
 
-        <label for="phone">Teléfono:</label>
-        <input type="tel" id="phone" name="phone" />
-        <div id="phoneError" class="error"></div>
+        <div class="form-group">
+          <label for="phone" class="form-label">Teléfono:</label>
+          <input type="tel" id="phone" name="phone" class="form-input" />
+          <div id="phoneError" class="error"></div>
+        </div>
 
-        <label for="email">Correo electrónico:</label>
-        <input type="email" id="email" name="email" />
-        <div id="emailError" class="error"></div>
+        <div class="form-group">
+          <label for="email" class="form-label">Correo electrónico:</label>
+          <input type="email" id="email" name="email" class="form-input" />
+          <div id="emailError" class="error"></div>
+        </div>
 
-        <label for="address">Dirección:</label>
-        <input type="text" id="address" name="address" />
-        <div id="addressError" class="error"></div>
+        <div class="form-group">
+          <label for="address" class="form-label">Dirección:</label>
+          <input type="text" id="address" name="address" class="form-input" />
+          <div id="addressError" class="error"></div>
+        </div>
 
         <button type="submit" class="btn-primary">Registrar cuenta</button>
       </form>
-
-      <button type="button" id="quoteBtn" class="btn-primary">¿Deseas cotizar?</button>
 
       <div id="registerSuccess" style="color: green; margin-top: 15px; display: none">Cuenta creada exitosamente.</div>
       <div id="registerError" class="error" style="margin-top: 15px; display: none">Por favor corrige los errores en el formulario.</div>
@@ -130,79 +119,25 @@
     </div>
   </div>
 
+  <!-- ===== FOOTER - INFORMACIÓN INSTITUCIONAL Y COPYRIGHT ===== -->
+  <footer class="footer">    
+    <!-- Línea divisoria completa -->
+    <hr class="border-secondary" />
+    
+    <!-- Copyright -->
+    <div class="container px-3">
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="mb-0 text-white-50 small">
+            &copy; 2025 JAXTEC. Todos los derechos reservados. | Innovación en
+            movilidad eléctrica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <!-- Lógica principal -->
   <script src="../JS/LogIn.js"></script>
-
-  <!-- Script del modal -->
-  <script>
-    (function(){
-      const forgotBtn = document.getElementById('forgotPasswordBtn');
-      const modal = document.getElementById('forgotModal');
-      const closeBtn = document.getElementById('forgotCloseBtn');
-      const cancelBtn = document.getElementById('cancelForgot');
-      const sendBtn = document.getElementById('sendForgot');
-      const input = document.getElementById('forgotUsername');
-      const sendEmailMessage = document.getElementById('sendEmailMessage');
-
-      function showModal() {
-        modal.classList.add('show');
-        modal.setAttribute('aria-hidden', 'false');
-        input.focus();
-        sendEmailMessage.textContent = "";
-      }
-
-      function hideModal() {
-        modal.classList.remove('show');
-        modal.setAttribute('aria-hidden', 'true');
-      }
-
-      forgotBtn && forgotBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        showModal();
-      });
-
-      [closeBtn, cancelBtn].forEach(btn => btn && btn.addEventListener('click', hideModal));
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('show')) hideModal();
-      });
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) hideModal();
-      });
-
-      sendBtn && sendBtn.addEventListener('click', async () => {
-        const username = input.value.trim();
-        if (!username) {
-          sendEmailMessage.style.color = 'red';
-          sendEmailMessage.textContent = 'Por favor ingresa tu nombre de usuario.';
-          input.focus();
-          return;
-        }
-
-        try {
-          const res = await fetch('http://localhost:3000/api/enviar_correo_recuperacion', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nombre_usuario: username })
-          });
-
-          const data = await res.json();
-          sendEmailMessage.style.color = res.ok ? 'green' : 'red';
-          sendEmailMessage.textContent = data.mensaje || (res.ok ? 'Correo enviado correctamente.' : 'No se pudo enviar el correo.');
-
-          if (res.ok) setTimeout(hideModal, 2500);
-
-        } catch (err) {
-          console.error(err);
-          sendEmailMessage.style.color = 'red';
-          sendEmailMessage.textContent = 'Error de conexión al intentar enviar el correo.';
-        }
-      });
-    })();
-  </script>
-
- 
-
 </body>
 </html>

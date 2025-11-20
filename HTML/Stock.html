@@ -10,24 +10,110 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+
     <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="../CSS/Stock.css">
+
+    <style>
+      /* Placeholder visible en inputs oscuros */
+      input::placeholder {
+        color: #ccc;
+        opacity: 1;
+      }
+
+      /* Tabla sin líneas verticales */
+      #inventoryTable {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #121212;
+        color: #fff;
+      }
+      #inventoryTable th,
+      #inventoryTable td {
+        padding: 12px 15px;
+        border: none;
+        text-align: left;
+        vertical-align: middle;
+      }
+      #inventoryTable th {
+        background-color: #1f1f1f;
+        font-weight: 600;
+        color: #fff;
+        border-bottom: 2px solid #ffc107;
+      }
+      #inventoryTable tbody tr:nth-child(even) {
+        background-color: #1a1a1a;
+      }
+      #inventoryTable tbody tr:hover {
+        background-color: #2a2a2a;
+      }
+
+      /* Botón agregar */
+      .btn-add {
+        background-color: #ffc107;
+        color: #000;
+        font-weight: 600;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        height: 36px;
+        transition: background 0.3s;
+      }
+      .btn-add:hover {
+        background-color: #e6b800;
+        color: #fff;
+      }
+
+      /* Inputs y select más compactos para alinearlos con el botón */
+      #productSearch,
+      #statusFilter {
+        height: 36px;
+        padding: 3px 8px;
+        font-size: 0.9rem;
+      }
+
+      /* Modales oscuros */
+      .modal-content {
+        background-color: #121212;
+        color: #fff;
+      }
+      .modal-header,
+      .modal-footer {
+        border-color: #6c757d;
+      }
+      .modal .form-control {
+        background-color: #1a1a1a;
+        color: #fff;
+        border: 1px solid #6c757d;
+      }
+    </style>
   </head>
   <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <!-- ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== -->
+    <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">
+        <!-- Logo de la empresa -->
+        <a class="navbar-brand" style="padding: 0; margin-right: 18px">
           <img
             src="../Imagenes/TrueLogo.png"
             alt="JAXTEC Logo"
-            style="height: 44px; margin-right: 6px"
+            style="
+              height: 44px;
+              width: auto;
+              display: inline-block;
+              vertical-align: middle;
+              margin-right: 6px;
+            "
           />
         </a>
+        
+        <!-- Botón hamburguesa para móvil -->
         <button
           class="navbar-toggler"
           type="button"
@@ -39,10 +125,13 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
+        
+        <!-- Menú de navegación colapsable -->
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <!-- Links principales de navegación -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size: 1rem">
             <li class="nav-item">
-              <a class="nav-link active" href="Stock.html">Stock</a>
+              <a class="nav-link" href="Stock.html">Inventario</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="Proveedores.html">Proveedores</a>
@@ -65,34 +154,22 @@
     </nav>
 
     <!-- Inventario -->
-    <div class="inventory-container">
-      <div
-        class="inventory-header d-flex justify-content-between align-items-center"
-      >
-        <h2>Inventario</h2>
-        <button
-          class="btn-add"
-          data-bs-toggle="modal"
-          data-bs-target="#addProductModal"
-        >
-          + Agregar Producto
-        </button>
-      </div>
+    <div class="container my-4">
+      <h2 class="text-white mb-3">Inventario</h2>
 
-      <div class="filter-bar d-flex gap-2 mb-3">
-        <input
-          type="text"
-          id="productSearch"
-          placeholder="Buscar por nombre de producto"
-        />
-        <select id="statusFilter">
+      <div class="d-flex mb-3 gap-2 align-items-center">
+        <input type="text" id="productSearch" placeholder="Buscar" class="form-control bg-dark text-white border-secondary"/>
+        <select id="statusFilter" class="form-select bg-dark text-white border-secondary">
           <option value="">Todos</option>
           <option value="in">En Stock</option>
           <option value="out">Agotado</option>
         </select>
+        <button class="btn-add ms-auto" data-bs-toggle="modal" data-bs-target="#addProductModal">
+          +Agregar 
+        </button>
       </div>
 
-      <table id="inventoryTable">
+      <table id="inventoryTable" aria-label="Lista de productos">
         <thead>
           <tr>
             <th>Producto</th>
@@ -112,124 +189,76 @@
       </table>
     </div>
 
-    <!-- Modal Agregar Producto -->
-    <div
-      class="modal fade"
-      id="addProductModal"
-      tabindex="-1"
-      aria-labelledby="addProductLabel"
-      aria-hidden="true"
-    >
+    <!-- Modales -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="addProductLabel">Agregar artículo</h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
+            <h5 class="modal-title" id="addProductLabel">Agregar Producto</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <form>
+            <form id="addProductForm">
               <div class="mb-3">
-                <label class="form-label">Nombre del artículo</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="productName"
-                  placeholder="Ej: Pastillas de freno"
-                  required
-                />
+                <label class="form-label">Nombre del producto</label>
+                <input type="text" class="form-control" id="productName" required/>
               </div>
               <div class="mb-3">
                 <label class="form-label">Cantidad</label>
-                <input
-                  type="number"
-                  class="form-control"
-                  id="productQuantity"
-                  placeholder="Ej: 50"
-                  min="0"
-                  required
-                />
+                <input type="number" class="form-control" id="productQuantity" min="0" required/>
               </div>
               <div class="mb-3">
                 <label class="form-label">Precio</label>
-                <input
-                  type="number"
-                  class="form-control"
-                  id="productPrice"
-                  placeholder="Ej: 120.50"
-                  min="0"
-                  step="0.01"
-                  required
-                />
+                <input type="number" class="form-control" id="productPrice" min="0" step="0.01" required/>
               </div>
               <div class="mb-3">
                 <label class="form-label">Costo</label>
-                <input
-                  type="number"
-                  class="form-control"
-                  id="productCost"
-                  placeholder="Ej: 80.00"
-                  min="0"
-                  step="0.01"
-                  required
-                />
+                <input type="number" class="form-control" id="productCost" min="0" step="0.01"/>
               </div>
-              <!-- Selector de proveedores -->
               <div class="mb-3">
-                <label for="productProvider" class="form-label">Proveedor</label>
-                <select class="form-control" id="productProvider" required>
+                <label class="form-label">Proveedor</label>
+                <select class="form-select" id="productProvider" required>
                   <option value="">Seleccione un proveedor</option>
-                  <!-- Las opciones se cargarán dinámicamente -->
                 </select>
               </div>
               <div class="mb-3">
-                <label class="form-label">Imagen del producto</label>
-                <input type="file" class="form-control" />
+                <label class="form-label">Imagen</label>
+                <input type="file" class="form-control"/>
               </div>
             </form>
           </div>
           <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-bs-dismiss="modal"
-            >
-              Cancelar
-            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
             <button type="button" class="btn btn-warning">Guardar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal para editar artículo -->
     <div class="modal fade" id="editarArticuloModal" tabindex="-1" aria-labelledby="editarArticuloModalLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="editarArticuloModalLabel">Editar Artículo</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <h5 class="modal-title" id="editarArticuloModalLabel">Editar Producto</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
             <form id="editarArticuloForm">
               <div class="mb-3">
-                <label for="editNombre" class="form-label">Nombre del producto</label>
-                <input type="text" class="form-control" id="editNombre" required>
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="editNombre" required/>
               </div>
               <div class="mb-3">
-                <label for="editCantidad" class="form-label">Cantidad</label>
-                <input type="number" class="form-control" id="editCantidad" min="0" required>
+                <label class="form-label">Cantidad</label>
+                <input type="number" class="form-control" id="editCantidad" min="0" required/>
               </div>
               <div class="mb-3">
-                <label for="editPrecio" class="form-label">Precio</label>
-                <input type="number" class="form-control" id="editPrecio" min="0" step="0.01" required>
+                <label class="form-label">Precio</label>
+                <input type="number" class="form-control" id="editPrecio" min="0" step="0.01" required/>
               </div>
               <div class="mb-3">
-                <label for="editCosto" class="form-label">Costo</label>
-                <input type="number" class="form-control" id="editCosto" min="0" step="0.01">
+                <label class="form-label">Costo</label>
+                <input type="number" class="form-control" id="editCosto" min="0" step="0.01"/>
               </div>
             </form>
           </div>
@@ -241,7 +270,50 @@
       </div>
     </div>
 
-    <!-- Bootstrap JS -->
+    <!-- ===== FOOTER - INFORMACIÓN INSTITUCIONAL Y COPYRIGHT ===== -->
+    <footer class="footer">
+      <!-- Información de contacto y empresa -->
+      <div class="container px-3">
+        <div class="row g-4">
+          <!-- Sobre JAXTEC -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Sobre JAXTEC</h5>
+            <p class="text-white-50">
+              Fabricamos autos eléctricos con visión sustentable, tecnología
+              inteligente y compromiso con el medio ambiente.
+            </p>
+          </div>
+          <!-- Contacto -->
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <h5 class="text-warning mb-3">Contáctanos</h5>
+            <p class="text-white-50 mb-1">info@jaxtec.com</p>
+            <p class="text-white-50">+52 55 1234 5678</p>
+          </div>
+          <!-- Ubicación -->
+          <div class="col-lg-4 col-md-12 col-12 mb-3">
+            <h5 class="text-warning mb-3">Ubicación</h5>
+            <p class="text-white-50 mb-1">Av. Innovación 456</p>
+            <p class="text-white-50">Ciudad Tecnológica, México</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria completa -->
+      <hr class="border-secondary" />
+      
+      <!-- Copyright -->
+      <div class="container px-3">
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="mb-0 text-white-50 small">
+              &copy; 2025 JAXTEC. Todos los derechos reservados. | Innovación en
+              movilidad eléctrica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../JS/Stock.js"></script>
   </body>

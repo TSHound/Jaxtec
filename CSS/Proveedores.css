@@ -1,65 +1,113 @@
+/* Body general */
 body {
   font-family: "Montserrat", sans-serif;
-  background-color: #000;
-  color: #fff;
+  background-color: #18191a !important;
   margin: 0;
-  padding: 0;
+  padding-top: 70px; /* Espacio para navbar fija */
+  font-size: 1rem;
+  color: #fff;
 }
 
-/* Estilos para el mensaje de bienvenida del usuario */
+/* Estilos para el mensaje de bienvenida del usuario logueado */
 .bienvenido-usuario {
   margin-right: 15px;
-  padding: 8px;
+  padding: 4px 6px;
 }
 
 .bienvenido-texto {
-  font-weight: bold;
-  color: #ffc107;
-}
-
-/* Navbar */
-.navbar {
-  background-color: #000;
-}
-.navbar .navbar-brand img {
-  height: 44px;
-  width: auto;
-}
-.navbar .nav-link {
-  color: #fff;
   font-weight: 600;
-}
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
   color: #ffc107;
-}
-.navbar-toggler {
-  border-color: #ffc107;
-}
-.navbar-toggler-icon {
-  filter: invert(100%);
+  font-size: 0.85rem; /* Texto más pequeño */
 }
 
-.container {
+/* ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== */
+.navbar {
+  background-color: #000 !important;
+  backdrop-filter: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegurar que esté por encima de otros elementos */
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.navbar .nav-link {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Efecto hover en links de navegación */
+.navbar .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* Contenedor principal para tabla y buscador (SOLO contenido principal, NO footer) */
+.container:not(.footer):not(footer .container) {
   max-width: 1100px;
   margin: 40px auto;
-  background: #121212;
   border-radius: 12px;
   padding: 30px 40px;
-  box-shadow: 0 3px 8px rgb(255 193 7 / 0.3);
+  box-shadow: none; /* quitar sombra para que solo quede el gris */
 }
 
-h1 {
-  font-weight: 700;
-  font-size: 2.4rem;
-  margin-bottom: 25px;
-  color: #ffc107;
+/* Action bar: buscador + botón */
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
+/* Buscador */
+#searchInput {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+  background-color: #1a1a1a;
+  border: 1px solid #6c757d;
+  color: #fff;
+  border-radius: 5px;
+  margin: 0;
+}
+#searchInput::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+/* Botón "+Agregar" */
+.btn-add {
+  background-color: #ffc107;
+  color: #000;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0 16px;
+  border: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn-add:hover {
+  background-color: #e6b800;
+  color: #fff;
+}
+
+/* Tabla */
 table {
   width: 100%;
   border-collapse: collapse;
   color: #eee;
+  border-radius: 8px;
+  overflow: hidden;
 }
 thead {
   background-color: #222;
@@ -77,21 +125,7 @@ tbody td {
   border-bottom: 1px solid #444;
 }
 
-/* Botones */
-.btn-add {
-  background-color: #28a745;
-  color: #fff;
-  font-weight: 600;
-  border-radius: 6px;
-  padding: 8px 16px;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-bottom: 20px;
-}
-.btn-add:hover {
-  background-color: #218838;
-}
+/* Botones de acción dentro de la tabla */
 .btn-edit {
   background-color: #ffc107;
   color: #000;
@@ -156,22 +190,52 @@ tbody td {
     font-weight: 600;
     color: #ffc107;
   }
-  tbody td:nth-of-type(1)::before {
-    content: "ID";
-  }
-  tbody td:nth-of-type(2)::before {
-    content: "Nombre";
-  }
-  tbody td:nth-of-type(3)::before {
-    content: "Contacto";
-  }
-  tbody td:nth-of-type(4)::before {
-    content: "Teléfono";
-  }
-  tbody td:nth-of-type(5)::before {
-    content: "Correo";
-  }
-  tbody td:nth-of-type(6)::before {
-    content: "Acciones";
-  }
+  tbody td:nth-of-type(1)::before { content: "ID"; }
+  tbody td:nth-of-type(2)::before { content: "Nombre"; }
+  tbody td:nth-of-type(3)::before { content: "Teléfono"; }
+  tbody td:nth-of-type(4)::before { content: "Correo"; }
+  tbody td:nth-of-type(5)::before { content: "Acciones"; }
+}
+
+/* ===== FOOTER - PIE DE PÁGINA ===== */
+footer,
+.footer {
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 40px 0 20px 0;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.footer .row h5,
+.footer .row p {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.6rem;
+}
+
+/* Línea divisoria del footer */
+.footer hr {
+  border-color: #fff;
+  opacity: 0.3;
+  margin: 20px 0 15px 0;
+  width: 100%;
+  border-width: 1px 0 0 0;
+}
+
+/* Estilos específicos para la sección de copyright */
+.footer .row:last-child {
+  margin-bottom: 0;
+}
+
+.footer .row:last-child .col-12 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer .row:last-child p {
+  margin-bottom: 0;
+  padding: 0;
+  line-height: 1.4;
 }
