@@ -52,10 +52,11 @@
   </head>
 
   <body>
-    <!-- ===== NAVBAR - NAVEGACIÓN PRINCIPAL ===== -->
+    <!-- Navbar de navegación principal -->
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
-        <!-- Logo de la empresa -->
+
+        <!-- Logo corporativo JAXTEC -->
         <a class="navbar-brand" style="padding: 0; margin-right: 18px">
           <img
             src="../Imagenes/TrueLogo.png"
@@ -70,7 +71,7 @@
           />
         </a>
         
-        <!-- Botón hamburguesa para móvil -->
+        <!-- Botón hamburguesa para navegación móvil -->
         <button
           class="navbar-toggler"
           type="button"
@@ -83,9 +84,10 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         
-        <!-- Menú de navegación colapsable -->
+        <!-- Contenedor colapsable del menú principal -->
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <!-- Links principales de navegación -->
+          
+          <!-- Enlaces principales de navegación -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size: 1rem">
             <li class="nav-item">
               <a class="nav-link" href="Inicio.html">Inicio</a>
@@ -93,11 +95,16 @@
             <li class="nav-item">
               <a class="nav-link" href="Perfil.html">Nosotros</a>
             </li>
-            <li class="nav-item">
+
+            <!-- <li class="nav-item">
               <a class="nav-link" href="Tienda.html">Tienda</a>
+            </li> -->
+
+            <li class="nav-item">
+              <a class="nav-link" href="Vehiculos.html">Beneficios</a>
             </li>
 
-            <!-- Dropdown Tecnología -->
+            <!-- Dropdown menú Tecnología
             <li class="nav-item dropdown">
               <a
                 class="nav-link dropdown-toggle"
@@ -119,10 +126,12 @@
                   <a class="dropdown-item" href="Vision.html">Visión</a>
                 </li>
               </ul>
-            </li>
-            <li class="nav-item">
+            </li> -->
+
+            <!-- <li class="nav-item">
               <a class="nav-link" href="Formulario.html">Cotización</a>
-            </li>
+            </li> -->
+
             <li class="nav-item">
               <a class="nav-link" href="LogIn.html">Log In</a>
             </li>
@@ -130,36 +139,38 @@
               <a class="nav-link" href="PerfilUsuario.html">Perfil</a>
             </li>
           </ul>
+          </form>
         </div>
-          <!-- Icono carrito -->
-          <a
-            href="carrito.html"
-            class="ms-3 d-flex align-items-center"
-            title="Carrito de compras"
-            style="color: #ffc107; font-size: 1.5rem"
+
+        <!-- Ícono del carrito de compras -->
+        <!-- <a
+          href="carrito.html"
+          class="ms-3 d-flex align-items-center"
+          title="Carrito de compras"
+          style="color: #ffc107; font-size: 1.5rem"
+        > -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            class="bi bi-cart"
+            viewBox="0 0 16 16"
+            style="width: 24px; height: 24px"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              class="bi bi-cart"
-              viewBox="0 0 16 16"
-              style="width: 24px; height: 24px"
-            >
-              <path
-                d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6h7.22l1.25-6H3.14z"
-              />
-              <path
-                d="M5.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
-              />
-            </svg>
-          </a>
+            <path
+              d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6h7.22l1.25-6H3.14z"
+            />
+            <path
+              d="M5.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
+            />
+          </svg>
+        </a>
       </div>
     </nav>
 
     <!-- ===== HERO SECTION - LOGO Y SLOGAN PRINCIPAL ===== -->
     <div class="logo-section">
       <img src="../Imagenes/logoJaxtec.png" alt="Logo JAXTEC" />
-      <p>Movilidad eléctrica con visión al futuro</p>
+      <p>Innovación en movilidad eléctrica.</p>
     </div>
 
     <!-- ===== SECCIÓN INNOVACIÓN - IMAGEN CON TEXTO DESCRIPTIVO ===== -->
@@ -179,11 +190,14 @@
           class="col-lg-6 col-md-12 order-1 order-lg-2 d-flex align-items-center justify-content-center"
         >
           <div class="text-content px-3">
-            <h2 class="text-yellow mb-3">Energía que Inspira</h2>
-            <p class="mb-0 fs-6 text-white fw-medium lh-base">
-              Nuestros vehículos están diseñados con precisión, elegancia y un
-              enfoque total en la sostenibilidad. Cada línea y componente busca
-              eficiencia energética y un futuro sin emisiones.
+            <h2 class="text-yellow mb-3">¿Qué es la electromovilidad?</h2>
+            <p class="mb-0 fs-5 text-white fw-medium lh-base texto-justificado">
+              La electromovilidad se refiere al cambio de matriz energética 
+              para pasar del movimiento por combustión interna a el movimiento por energía eléctrica.
+              Derivado del Calentamiento Global, los Países del mundo han 
+              generado estrategias y tratados internacionales para la descarbonización, 
+              entre ellas la electromovilidad, la generación de 
+              energías limpias, reforestación, los Bonos Verdes, los Bonos de Carbono, etc.
             </p>
           </div>
         </div>
@@ -200,28 +214,21 @@
         <!-- Slide 1 -->
         <div class="carousel-item active">
           <img
-            src="../Imagenes/electromovilidad1.png"
-            class="d-block w-100 carousel-img"
-            alt="Electromovilidad 1"
+            src="../Imagenes/Imagen8.png"
+            class="d-block mx-auto carousel-img"
+            alt="Vehiculo 1"
           />
         </div>
         <!-- Slide 2 -->
         <div class="carousel-item">
           <img
-            src="../Imagenes/electromovilidad3.png"
-            class="d-block w-100 carousel-img"
-            alt="Electromovilidad 2"
-          />
-        </div>
-        <!-- Slide 3 -->
-        <div class="carousel-item">
-          <img
-            src="../Imagenes/electromovilidad5.png"
-            class="d-block w-100 carousel-img"
-            alt="Electromovilidad 3"
+            src="../Imagenes/Imagen9.png"
+            class="d-block mx-auto carousel-img"
+            alt="Vehiculo 2"
           />
         </div>
       </div>
+      
       <!-- Controles del carrusel -->
       <button
         class="carousel-control-prev"
@@ -246,14 +253,31 @@
       <div class="row align-items-center g-4">
         <!-- Texto descriptivo del video -->
         <div class="col-lg-6 col-md-12 order-2 order-lg-1">
-          <h2 class="text-yellow mb-3">Movilidad en Acción</h2>
-          <p class="text-white lh-base">
-            Descubre cómo JAXTEC lidera el camino hacia un transporte más
-            limpio, eficiente y emocionante a través de nuestra visión
-            tecnológica.
+          <h2 class="text-yellow mb-3">Adopción de vehículos eléctricos en México.</h2>
+          <p class="fs-5 text-white lh-base texto-justificado">
+            •La intención de compra de automóviles en México alcanzó un 64%.
+          </p>
+          <p class="fs-5 text-white lh-base texto-justificado">
+            •El 44% de los encuestados mexicanos están interesados en adquirir
+            un automóvil totalmente eléctrico.
+          </p>
+          <p class="fs-5 text-white lh-base texto-justificado">
+            •El 45% de los consumidores potenciales de automóviles eléctricos en
+            México están preocupados por la falta de estaciones de carga.
           </p>
         </div>
-        <!-- Contenedor del video responsive -->
+
+        <div class="col-lg-6 col-md-12 order-1 order-lg-2">
+          <div class="video-container ratio ratio-16x9">
+            <img
+            src="../Imagenes/Imagen10.png"
+            class="d-block mx-auto carousel-img"
+            alt="Vehiculo 2"
+          />
+          </div>
+        </div>
+
+        <!-- Contenedor del video responsive
         <div class="col-lg-6 col-md-12 order-1 order-lg-2">
           <div class="video-container ratio ratio-16x9">
             <iframe
@@ -264,81 +288,82 @@
               allowfullscreen
             ></iframe>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
 
-    <!-- ===== IMAGEN GIGANTE - SECCIÓN HERO CON TEXTO SUPERPUESTO ===== -->
-    <div class="giant-image">
-      <div class="text-box">
-        <h2>Diseño, Poder y Futuro</h2>
-        <p>
-          La tecnología de JAXTEC impulsa una nueva generación de movilidad.
-        </p>
-      </div>
-    </div>
-
-    <!-- ===== GALERÍA DE MODELOS - GRID DE PRODUCTOS DESTACADOS ===== -->
-    <div class="section container px-3">
-      <!-- Título de la sección -->
-      <div class="row text-center mb-4">
-        <div class="col">
-          <h2 class="text-yellow mb-3">Explora Nuestros Modelos</h2>
-          <p class="text-white">
-            Conoce más sobre los elementos clave que definen nuestra propuesta
-            eléctrica.
+    <!-- ===== IMAGEN GIGANTE - SECCIÓN HERO CON TEXTO SUPERPUESTO =====
+      <div class="giant-image">
+        <div class="text-box">
+          <h2>Diseño, Poder y Futuro</h2>
+          <p>
+            La tecnología de JAXTEC impulsa una nueva generación de movilidad.
           </p>
         </div>
       </div>
-      
-      <!-- Grid de 4 modelos -->
-      <div class="row g-4">
-        <!-- Modelo 1 -->
-        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-          <div class="model-card text-center">
-            <img
-              src="../Imagenes/electromovilidad8.png"
-              class="img-fluid shadow rounded mb-3"
-              alt="Modelo 1"
-            />
-            <p class="text-white">Diseño futurista y aerodinámico.</p>
+
+      ===== GALERÍA DE MODELOS - GRID DE PRODUCTOS DESTACADOS =====
+      <div class="section container px-3">
+        Título de la sección
+        <div class="row text-center mb-4">
+          <div class="col">
+            <h2 class="text-yellow mb-3">Explora Nuestros Modelos</h2>
+            <p class="text-white">
+              Conoce más sobre los elementos clave que definen nuestra propuesta
+              eléctrica.
+            </p>
           </div>
         </div>
-        <!-- Modelo 2 -->
-        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-          <div class="model-card text-center">
-            <img
-              src="../Imagenes/electromovilidad9.png"
-              class="img-fluid shadow rounded mb-3"
-              alt="Modelo 2"
-            />
-            <p class="text-white">Cero emisiones, máxima eficiencia.</p>
+        
+        Grid de 4 modelos
+        <div class="row g-4">
+          Modelo 1
+          <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+            <div class="model-card text-center">
+              <img
+                src="../Imagenes/electromovilidad8.png"
+                class="img-fluid shadow rounded mb-3"
+                alt="Modelo 1"
+              />
+              <p class="text-white">Diseño futurista y aerodinámico.</p>
+            </div>
           </div>
-        </div>
-        <!-- Modelo 3 -->
-        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-          <div class="model-card text-center">
-            <img
-              src="../Imagenes/electromovilidad5.png"
-              class="img-fluid shadow rounded mb-3"
-              alt="Modelo 3"
-            />
-            <p class="text-white">Tecnología de punta en cada modelo.</p>
+          Modelo 2
+          <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+            <div class="model-card text-center">
+              <img
+                src="../Imagenes/electromovilidad9.png"
+                class="img-fluid shadow rounded mb-3"
+                alt="Modelo 2"
+              />
+              <p class="text-white">Cero emisiones, máxima eficiencia.</p>
+            </div>
           </div>
-        </div>
-        <!-- Modelo 4 -->
-        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
-          <div class="model-card text-center">
-            <img
-              src="../Imagenes/electromovilidad6.png"
-              class="img-fluid shadow rounded mb-3"
-              alt="Modelo 4"
-            />
-            <p class="text-white">Conectividad total en movimiento.</p>
+          Modelo 3
+          <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+            <div class="model-card text-center">
+              <img
+                src="../Imagenes/electromovilidad5.png"
+                class="img-fluid shadow rounded mb-3"
+                alt="Modelo 3"
+              />
+              <p class="text-white">Tecnología de punta en cada modelo.</p>
+            </div>
+          </div>
+          Modelo 4
+          <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+            <div class="model-card text-center">
+              <img
+                src="../Imagenes/electromovilidad6.png"
+                class="img-fluid shadow rounded mb-3"
+                alt="Modelo 4"
+              />
+              <p class="text-white">Conectividad total en movimiento.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    -->
 
     <!-- ===== FOOTER - INFORMACIÓN INSTITUCIONAL Y COPYRIGHT ===== -->
     <footer class="footer">

@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       if (navbar && !document.querySelector(".bienvenido-usuario")) {
         const userDiv = document.createElement("div");
         userDiv.className = "ms-auto bienvenido-usuario";
-userDiv.innerHTML = `<span style="color:#ffc107; font-weight:bold; font-size:0.85rem;">Bienvenido, ${userData.nombre_usuario || "usuario"}</span>`;
+        userDiv.innerHTML = `<span style="color:#ffc107; font-weight:bold; font-size:0.85rem;">Bienvenido, ${userData.nombre_usuario || "usuario"}</span>`;
         navbar.appendChild(userDiv);
       }
       return userData;
