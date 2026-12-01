@@ -11,6 +11,13 @@ const { body, validationResult } = require("express-validator");
 const nodemailer = require("nodemailer");
 
 require("dotenv").config(); // usar variables de entorno
+
+// Secreto para firmar los tokens JWT; se define en .env y nunca en el código.
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.error("❌ Falta JWT_SECRET en el archivo .env");
+  process.exit(1);
+}
 const app = express();
 // Middleware para permitir CORS y parsear JSON.
 app.use(cors());
@@ -29,7 +36,7 @@ app.use('/api', apiRouter);
 const db = mysql.createConnection({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "admin",
+  password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || "jaxtec",
     charset: "utf8mb4",
 });
@@ -94,7 +101,7 @@ app.post(
           id_usuario: user.id_usuario,
           nombre_usuario: user.nombre_usuario,
         };
-        const secret = process.env.JWT_SECRET || "SECRETO_ELIMINADO";
+        const secret = JWT_SECRET;
         jwt.sign(
           payload,
           secret,
@@ -205,7 +212,7 @@ app.post("/api/enviar_correo_recuperacion", async (req, res) => {
     // 🔹 Generar un token temporal (por ejemplo JWT o un UUID)
     const token = jwt.sign(
       { nombre_usuario }, 
-      process.env.JWT_SECRET || "SECRETO_ELIMINADO", 
+      JWT_SECRET, 
       { expiresIn: "1h" } // válido por 1 hora
     );
 
@@ -214,7 +221,7 @@ app.post("/api/enviar_correo_recuperacion", async (req, res) => {
       service: "gmail",
       auth: {
         user: process.env.MAIL_USER || "jaxtec1@gmail.com",
-        pass: process.env.MAIL_PASS || "CONTRASENA_ELIMINADA",
+        pass: process.env.MAIL_PASS,
       },
     });
 
@@ -275,7 +282,7 @@ app.post("/api/cambiar_contrasena", async (req, res) => {
 
   try {
     // 🔹 Verificar token JWT
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "SECRETO_ELIMINADO");
+    const decoded = jwt.verify(token, JWT_SECRET);
     const nombre_usuario = decoded.nombre_usuario;
 
     // 🔹 Hashear nueva contraseña
@@ -319,7 +326,7 @@ function verifyToken(req, res, next) {
   const token = authHeader.split(" ")[1];
   jwt.verify(
     token,
-    process.env.JWT_SECRET || "SECRETO_ELIMINADO",
+    JWT_SECRET,
     (err, decoded) => {
       if (err) {
         return res.status(401).json({ mensaje: "Token inválido o expirado" });
@@ -370,7 +377,7 @@ function verificarToken(req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "SECRETO_ELIMINADO");
+    const decoded = jwt.verify(token, JWT_SECRET);
     req.usuario = decoded;
     next();
   } catch (err) {
@@ -1197,8 +1204,8 @@ app.put("/api/proveedores/:id_proveedor", (req, res) => {
 // server.js
 // server.js
 const stripe = require("stripe")(
-  "sk_test_CLAVE_ELIMINADA"
-); // tu clave secreta real
+  process.env.STRIPE_SECRET_KEY
+); // clave secreta en .env
 
 app.use(express.json());
 app.use(express.static("public")); // Sirve los archivos HTML/JS de la carpeta "public"

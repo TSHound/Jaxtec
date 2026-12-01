@@ -1,0 +1,2 @@
+# Variables de entorno: contienen credenciales, nunca se suben a git
+.env
